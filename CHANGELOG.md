@@ -1,13 +1,12 @@
 # Changelog
 
-## 1.0.0 (planned / готується)
+## 1.0.0-rc.6 (first public pre-release / готується)
 
-- Перший реліз на основі RC6.
-- Автор у маніфестах: PylSerg.
-- Localization 1.0.0; Hyphenation 0.1.0-alpha.15; Language Bridge 0.1.0-alpha.3.
-- Без запланованих змін у логіці рушіїв порівняно з RC6.
-
-## RC6
-
+- Localization 1.0.0-rc.6; Hyphenation 0.1.0-alpha.15; Language Bridge 0.1.0-alpha.3.
 - Виправлено початок динамічного опису особливого замовлення «Печерний патруль».
 - Актуалізовано інструкції встановлення без CLF/CLBF.
+- Автор у маніфестах: PylSerg; внутрішні ідентифікатори та DLL не змінено під час пакування.
+- Автор підтвердив практичне тестування RC6 на Windows/Steam, Linux/Steam, Android/SMAPI та R36H V21/ArkOS/PortMaster.
+- Публікація очікує перевірки прав на ігрові ресурси та вибору ліцензії власного коду.
+
+English: first public release candidate, tested by the author on the four listed platforms. No stable 1.0.0 release is claimed.
