@@ -1,51 +1,58 @@
 # Українська долина / Ukrainska Dolyna
 
-Українська локалізація оригінальної Stardew Valley 1.6 з власними модулями типографіки та підтримки вибору мови.
+Незалежна українська локалізація базової Stardew Valley 1.6 з власними модулями типографіки та підтримки вибору мови.
 
 Автор: **PylSerg**
 
-> Перший реліз 1.0.0 готується на основі RC6. Готові архіви та вихідний код ще не опубліковані в цьому репозиторії.
+> Перший публічний реліз готується як **1.0.0-rc.6 (Pre-release)**. Автор підтвердив тестування RC6 на чотирьох платформах. Архіви ще не опубліковані; триває перевірка прав на ресурси.
 
 ## Компоненти
 
-| Компонент | Версія першого релізу | Призначення |
+| Компонент | Версія | Призначення |
 | --- | --- | --- |
-| Localization | 1.0.0 | Український текст та графічні ресурси |
-| Hyphenation | 0.1.0-alpha.15 | Адаптивні переноси слів та типографіка |
+| Localization | 1.0.0-rc.6 | Український текст та графічні ресурси |
+| Hyphenation | 0.1.0-alpha.15 | Адаптивні переноси слів та типографіка (необов’язковий) |
 | Language Bridge | 0.1.0-alpha.3 | Вибір української мови на Android |
 
-Рушій переносів використовує словник із 19 421 слова. На ПК Language Bridge залишає штатний вибір мови без змін.
+Українська додається як окрема мова `uk`, без заміни штатних мов. За аудитом пакета: 13 370 текстових записів та 162 графічні патчі. Сторонні моди не перекладаються. Рушій переносів використовує словник із 19 421 слова.
 
 ## Сумісність
 
-Попередні збірки практично перевірено на Windows, Linux, Android та R36H (ArkOS). Це не гарантія сумісності з усіма версіями гри, SMAPI або іншими модами. RC6 і фінальна збірка потребують окремої перевірки після пакування.
+| Платформа | Тестування RC6 автором |
+| --- | --- |
+| Windows / Steam | Пройдено |
+| Linux / Steam | Пройдено |
+| Android / SMAPI | Пройдено |
+| R36H V21 / ArkOS / PortMaster | Пройдено |
+
+Це практичні результати автора, не вичерпна перевірка всіх версій гри, SMAPI, сюжетних гілок або інших модів. macOS та мультиплеєр повністю не перевірені.
 
 ## Встановлення
 
-1. Встановіть сумісні з вашою версією гри [SMAPI](https://smapi.io/) та [Content Patcher](https://www.nexusmods.com/stardewvalley/mods/1915).
-2. Розпакуйте три теки модулів у теку Mods, не залишаючи дублікати попередніх версій.
-3. Запустіть гру через SMAPI та виберіть українську мову.
-4. На Android потрібен сумісний Android-порт SMAPI; Language Bridge забезпечує пункт вибору мови. На ПК модуль Language Bridge необов’язковий.
+1. Встановіть сумісні [SMAPI](https://smapi.io/) та [Content Patcher](https://www.nexusmods.com/stardewvalley/mods/1915) 2.8.0 або новіший. Рушії розраховані на гру від 1.6.15.
+2. Закрийте гру, зробіть резервну копію збережень, приберіть попередні копії модів і CLF/CLBF при переході на власний місток.
+3. Розпакуйте потрібні теки модулів безпосередньо в Mods. Залиште структуру platform/ незмінною.
+4. Запустіть гру через SMAPI та виберіть українську. На Android потрібен сумісний [Android SMAPI](https://github.com/NRTnarathip/SMAPI-Android-1.6) і Language Bridge. На ПК Language Bridge не потрібний.
 5. На R36H використовуйте вже налаштований сумісний порт гри зі SMAPI; перевіряйте запас пам’яті.
 
-Windows Smart App Control може блокувати непідписані DLL. Не вимикайте захист системи лише заради мода: на ПК можна не встановлювати Language Bridge, якщо блокується саме він.
+Windows Smart App Control може блокувати непідписані DLL. Не вимикайте системний захист заради мода. На ПК можна використовувати Localization без обох DLL-модів.
 
-## Підготовка релізу
+## Авторство та ШІ
 
-Інструкція: [docs/RELEASE.md](docs/RELEASE.md). Скрипт пакування використовує наявні локальні ZIP, не завантажує гру і не компілює рушії повторно.
+Stardew Valley та оригінальні ресурси: ConcernedApe. SMAPI та Content Patcher: Pathoschild і співавтори. Android SMAPI: NRTnarathip. Подяка ThatHunky та DID за CLF/CLBF. ChatGPT брав значну участь у створенні перекладу, коду, графічних правок, документації та промоматеріалів. PylSerg приймав редакційні й технічні рішення та тестував гру.
 
-## Права
+## Підготовка релізу та права
 
-Stardew Valley належить її правовласникам. Проєкт не є офіційним продуктом гри. Перед публікацією архівів необхідно перевірити права на поширення ігрових шрифтів та інших ресурсів, а також обрати ліцензію для власного коду. Цей README не надає дозволу на поширення сторонніх матеріалів.
+Див. [docs/RELEASE.md](docs/RELEASE.md). Проєкт неофіційний. Права на ігрові ресурси належать правовласникам; їх поширення ще потребує перевірки. Ліцензію на власний код автор ще не обрав. Цей README не надає дозволу на поширення сторонніх матеріалів.
 
 ---
 
 ## English
 
-Ukrainska Dolyna is a Ukrainian localization for vanilla Stardew Valley 1.6, featuring adaptive Ukrainian hyphenation and an Android language selector bridge.
+Ukrainska Dolyna is an independent Ukrainian localization for vanilla Stardew Valley 1.6, with optional Ukrainian hyphenation and an Android language selector bridge. It adds a separate Ukrainian language rather than replacing an existing language.
 
-The initial release is planned as Localization 1.0.0, Hyphenation 0.1.0-alpha.15 and Language Bridge 0.1.0-alpha.3. Earlier builds have been practically tested on Windows, Linux, Android and R36H (ArkOS). The final package still requires validation.
+First public release candidate: Localization 1.0.0-rc.6, Hyphenation 0.1.0-alpha.15, Language Bridge 0.1.0-alpha.3. The author reports successful RC6 testing on Windows/Steam, Linux/Steam, Android/SMAPI and R36H V21/ArkOS/PortMaster. This does not constitute exhaustive compatibility certification; macOS and multiplayer are not fully tested.
 
-Install compatible SMAPI and Content Patcher, then place the three module folders in Mods and select Ukrainian in the game. Language Bridge is optional on desktop. Do not disable Windows security protections solely to load a mod.
+Install compatible SMAPI and Content Patcher 2.8.0+, place the required module folders in Mods, launch through SMAPI and select Ukrainian. Android requires Language Bridge; desktop does not. Hyphenation is optional. Do not disable Windows security protections solely to load a mod.
 
-Release archives and engine source have not yet been published. Game-derived assets require a redistribution review; a license for original code must be chosen separately.
+Author: PylSerg. Substantial generative AI involvement (ChatGPT): translation, code, graphical edits, documentation and promotional media. The author made editorial and technical decisions and performed runtime testing. Original game and assets belong to their respective rights holders. Release archives and engine source are not yet published; redistribution rights and code licensing remain under review.
