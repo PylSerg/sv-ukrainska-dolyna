@@ -4,7 +4,14 @@
 
 Автор: **PylSerg**
 
-> Перший публічний реліз готується як **1.0.0-rc.6 (Pre-release)**. Автор підтвердив тестування RC6 на чотирьох платформах. Архіви підготовлено; публікація файлів ще не виконана.
+> 🌻 Перший публічний реліз **1.0.0-rc.6 (Pre-release)** опубліковано **26.11.2026** на GitHub та Nexus Mods. RC6 перевірено автором на чотирьох платформах.
+
+## Завантаження / Downloads
+
+- [Nexus Mods — універсальна збірка](https://www.nexusmods.com/stardewvalley/mods/56073)
+- [GitHub Releases — універсальна збірка, окремі компоненти, вихідний код рушіїв і SHA-256](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.6)
+
+Для звичайного встановлення достатньо одного універсального архіву та необхідних залежностей SMAPI і Content Patcher.
 
 ## Компоненти
 
@@ -41,7 +48,7 @@ Windows Smart App Control може блокувати непідписані DLL
 
 Stardew Valley та оригінальні ресурси: ConcernedApe. SMAPI та Content Patcher: Pathoschild і співавтори. Android SMAPI: NRTnarathip. Подяка ThatHunky та DID за CLF/CLBF. ChatGPT брав значну участь у створенні перекладу, коду, графічних правок, документації та промоматеріалів. PylSerg приймав редакційні й технічні рішення та тестував гру.
 
-## Підготовка релізу та права
+## Реліз та права
 
 Див. [docs/RELEASE.md](docs/RELEASE.md). Власний код рушіїв пропонується під [MIT](LICENSE-MIT.txt), у межах прав автора. [Межі ліцензії](LICENSE_SCOPE.md) виключають переклад, словник, ігрові ресурси та сторонні матеріали. Проєкт безкоштовний і неофіційний. Автор залишає наявні шрифти й графіку для сумісності; явний дозвіл на їх поширення не підтверджено. Автор готовий замінити чи вилучити відповідні ресурси на вимогу правовласника.
 
@@ -51,8 +58,8 @@ Stardew Valley та оригінальні ресурси: ConcernedApe. SMAPI �
 
 Ukrainska Dolyna is an independent Ukrainian localization for vanilla Stardew Valley 1.6, with optional Ukrainian hyphenation and an Android language selector bridge. It adds a separate Ukrainian language rather than replacing an existing language.
 
-First public release candidate: Localization 1.0.0-rc.6, Hyphenation 0.1.0-alpha.15, Language Bridge 0.1.0-alpha.3. The author reports successful RC6 testing on Windows/Steam, Linux/Steam, Android/SMAPI and R36H V21/ArkOS/PortMaster. This does not constitute exhaustive compatibility certification; macOS and multiplayer are not fully tested.
+First public release candidate, published on November 26, 2026: Localization 1.0.0-rc.6, Hyphenation 0.1.0-alpha.15, Language Bridge 0.1.0-alpha.3. The author reports successful RC6 testing on Windows/Steam, Linux/Steam, Android/SMAPI and R36H V21/ArkOS/PortMaster. This does not constitute exhaustive compatibility certification; macOS and multiplayer are not fully tested.
 
 Install compatible SMAPI and Content Patcher 2.8.0+, place the required module folders in Mods, launch through SMAPI and select Ukrainian. Android requires Language Bridge; desktop does not. Hyphenation is optional. Do not disable Windows security protections solely to load a mod.
 
-Author: PylSerg. Substantial generative AI involvement (ChatGPT): translation, code, graphical edits, documentation and promotional media. The author made editorial and technical decisions and performed runtime testing. Original game and assets belong to their respective rights holders. Release archives and engine source are prepared but not yet uploaded. Original engine code is offered under MIT, subject to the [license scope](LICENSE_SCOPE.md). The author has elected to retain existing fonts and graphics; explicit redistribution permission has not been established.
+Author: PylSerg. Substantial generative AI involvement (ChatGPT): translation, code, graphical edits, documentation and promotional media. The author made editorial and technical decisions and performed runtime testing. Original game and assets belong to their respective rights holders. Release archives and engine source are available on [GitHub](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.6); the universal package is also available on [Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/56073). Original engine code is offered under MIT, subject to the [license scope](LICENSE_SCOPE.md). The author has elected to retain existing fonts and graphics; explicit redistribution permission has not been established.
