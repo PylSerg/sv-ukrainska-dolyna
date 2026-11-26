@@ -4,7 +4,7 @@
 
 Автор: **PylSerg**
 
-> Перший публічний реліз готується як **1.0.0-rc.6 (Pre-release)**. Автор підтвердив тестування RC6 на чотирьох платформах. Архіви ще не опубліковані; триває перевірка прав на ресурси.
+> Перший публічний реліз готується як **1.0.0-rc.6 (Pre-release)**. Автор підтвердив тестування RC6 на чотирьох платформах. Архіви підготовлено; публікація файлів ще не виконана.
 
 ## Компоненти
 
@@ -43,7 +43,7 @@ Stardew Valley та оригінальні ресурси: ConcernedApe. SMAPI �
 
 ## Підготовка релізу та права
 
-Див. [docs/RELEASE.md](docs/RELEASE.md). Проєкт неофіційний. Права на ігрові ресурси належать правовласникам; їх поширення ще потребує перевірки. Ліцензію на власний код автор ще не обрав. Цей README не надає дозволу на поширення сторонніх матеріалів.
+Див. [docs/RELEASE.md](docs/RELEASE.md). Власний код рушіїв пропонується під [MIT](LICENSE-MIT.txt), у межах прав автора. [Межі ліцензії](LICENSE_SCOPE.md) виключають переклад, словник, ігрові ресурси та сторонні матеріали. Проєкт безкоштовний і неофіційний. Автор залишає наявні шрифти й графіку для сумісності; явний дозвіл на їх поширення не підтверджено. Автор готовий замінити чи вилучити відповідні ресурси на вимогу правовласника.
 
 ---
 
@@ -55,4 +55,4 @@ First public release candidate: Localization 1.0.0-rc.6, Hyphenation 0.1.0-alpha
 
 Install compatible SMAPI and Content Patcher 2.8.0+, place the required module folders in Mods, launch through SMAPI and select Ukrainian. Android requires Language Bridge; desktop does not. Hyphenation is optional. Do not disable Windows security protections solely to load a mod.
 
-Author: PylSerg. Substantial generative AI involvement (ChatGPT): translation, code, graphical edits, documentation and promotional media. The author made editorial and technical decisions and performed runtime testing. Original game and assets belong to their respective rights holders. Release archives and engine source are not yet published; redistribution rights and code licensing remain under review.
+Author: PylSerg. Substantial generative AI involvement (ChatGPT): translation, code, graphical edits, documentation and promotional media. The author made editorial and technical decisions and performed runtime testing. Original game and assets belong to their respective rights holders. Release archives and engine source are prepared but not yet uploaded. Original engine code is offered under MIT, subject to the [license scope](LICENSE_SCOPE.md). The author has elected to retain existing fonts and graphics; explicit redistribution permission has not been established.
