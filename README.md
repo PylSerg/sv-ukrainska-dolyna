@@ -58,6 +58,13 @@ Windows Smart App Control може блокувати непідписані DLL
 
 Stardew Valley та оригінальні ресурси: ConcernedApe. SMAPI та Content Patcher: Pathoschild і співавтори. Android SMAPI: NRTnarathip. Подяка ThatHunky та DID за CLF/CLBF. ChatGPT брав значну участь у створенні перекладу, коду, графічних правок, документації та промоматеріалів. PylSerg приймав редакційні й технічні рішення та тестував гру.
 
+## Вихідний код рушіїв / Engine source
+
+- [Вихідні матеріали Hyphenation та Language Bridge](src/engines): код, маніфести, словник, тести й скрипт збирання.
+- [BUILD.md](BUILD.md): залежності та інструкція компіляції для ПК й Android.
+
+The engine sources, dictionary data, tests and build tooling are tracked in `src/engines`; see [BUILD.md](BUILD.md). The MIT license applies only within the scope specified in [LICENSE_SCOPE.md](LICENSE_SCOPE.md).
+
 ## Реліз та права
 
 Див. [docs/RELEASE.md](docs/RELEASE.md). Власний код рушіїв пропонується під [MIT](LICENSE-MIT.txt), у межах прав автора. [Межі ліцензії](LICENSE_SCOPE.md) виключають переклад, словник, ігрові ресурси та сторонні матеріали. Проєкт безкоштовний і неофіційний. Автор залишає наявні шрифти й графіку для сумісності; явний дозвіл на їх поширення не підтверджено. Автор готовий замінити чи вилучити відповідні ресурси на вимогу правовласника.

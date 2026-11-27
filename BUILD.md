@@ -10,7 +10,7 @@ SHA-256 архіву за даними GitHub:
 e4b833c7b816a2fa166a566fc061dd81106a5942985d5c6bf8c90a951b75c185
 ```
 
-Заплановане місце імпорту: `src/engines/`. Усі 30 файлів зберігаються у початковій відносній структурі, без редагування коду. Наявність дерева можна перевірити командою `git ls-files src/engines`. До завершення імпорту користуйтеся розпакованим еталонним архівом.
+Вихідні матеріали імпортовано до [`src/engines/`](src/engines) комітом [`300884f`](https://github.com/PylSerg/sv-ukrainska-dolyna/commit/300884f3c49e7efc1c454bafcfef4c33deefcd9a). Перевірено наявність усіх 30 файлів у початковій відносній структурі, зокрема 19 421 запису словника, відповідні версії маніфестів і наявність файлів, необхідних для локального скрипту збірки. Незалежне побайтове звірення з ZIP ще не проведено. Наявність дерева можна перевірити командою `git ls-files src/engines`.
 
 ## Залежності
 
@@ -46,4 +46,4 @@ bash build.sh "/path/to/PC game" "/path/to/android-references" "/path/to/Mono.Ce
 
 ## English
 
-The RC8 engine source archive is the reference for a byte-preserving import into src/engines. Preserve the original directory layout, including dictionary data (outside the MIT license scope). Run bash build.sh with the PC game directory, Android reference directory and Mono.Cecil.dll path. The script runs both test suites and produces platform-specific and universal modules under dist/. Game assemblies and generated output must remain local. A fresh build from the imported Git tree has not yet been verified.
+The RC8 engine source is now tracked in src/engines; all 30 paths are present, including dictionary data (outside the MIT license scope). Byte-for-byte comparison with the release archive has not yet been performed. Run bash build.sh with the PC game directory, Android reference directory and Mono.Cecil.dll path. The script runs both test suites and produces platform-specific and universal modules under dist/. Game assemblies and generated output must remain local. A fresh build from the imported Git tree has not yet been verified.
