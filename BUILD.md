@@ -1,34 +1,49 @@
 # Збирання рушіїв / Engine builds
 
-## Поточний стан
+## Версії та структура
 
-Опублікована версія: Hyphenation 0.1.0-alpha.22 і Language Bridge 0.1.0-alpha.3 (RC8). Вихідний код поки доступний у [релізному архіві](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/download/v1.0.0-rc.8/Ukrainska_Dolyna_Engines_alpha22_alpha3_source.zip). Перенесення файлів до основної гілки ще не завершено. Цей документ описує безпечну підготовку до перенесення; точну команду компіляції буде задокументовано після перевірки скриптів архіву.
+Hyphenation 0.1.0-alpha.22 і Language Bridge 0.1.0-alpha.3 (RC8). Еталон: [опублікований вихідний архів](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/download/v1.0.0-rc.8/Ukrainska_Dolyna_Engines_alpha22_alpha3_source.zip).
 
-### Перевірка початкового архіву
-
-Завантажте архів за посиланням вище. У Linux виконайте в теці завантажень:
-
-```sh
-sha256sum Ukrainska_Dolyna_Engines_alpha22_alpha3_source.zip
-unzip -t Ukrainska_Dolyna_Engines_alpha22_alpha3_source.zip
-unzip -l Ukrainska_Dolyna_Engines_alpha22_alpha3_source.zip
-```
-
-SHA-256, надана GitHub для опублікованого файлу:
+SHA-256 архіву за даними GitHub:
 
 ```text
 e4b833c7b816a2fa166a566fc061dd81106a5942985d5c6bf8c90a951b75c185
 ```
 
-Розпаковуйте початковий архів поза робочою копією репозиторію. Перед імпортом перевірте всі шляхи, вміст і ліцензії. Збережіть відносну структуру вихідного коду та скриптів, потрібну для збирання. Не змінюйте версії або функціональність під час перенесення. Реліз RC8 і його тег залишаються незмінними.
+Заплановане місце імпорту: `src/engines/`. Усі 30 файлів зберігаються у початковій відносній структурі, без редагування коду. Наявність дерева можна перевірити командою `git ls-files src/engines`. До завершення імпорту користуйтеся розпакованим еталонним архівом.
 
-## Залежності та межі ліцензії
+## Залежності
 
-- Власний код рушіїв, власні скрипти та тести: MIT у межах прав автора.
-- Словник, переклад, шрифти, графіка, сторонній код і залежності: не підпадають автоматично під MIT; див. [LICENSE_SCOPE.md](LICENSE_SCOPE.md). Не переносити словник без окремого з'ясування прав та умов поширення.
-- Для компіляції використовувати локальні сумісні бібліотеки гри й SMAPI; не додавати їх до Git. Не додавати готові DLL у дерево вихідного коду.
-- Після імпорту перевірити скрипти збірки для ПК і Android, задокументувати точні залежності, аргументи та запуск тестів. Лише після цього підтверджувати відтворюваність збірки.
+- Bash, coreutils (realpath), awk; .NET SDK із компілятором Roslyn, сумісним із C# 10, та відповідний .NET runtime.
+- Локальна тека ПК-версії Stardew Valley 1.6.15 зі встановленим SMAPI. Скрипту потрібні Stardew Valley.dll, StardewModdingAPI.dll, MonoGame.Framework.dll, 0Harmony.dll (у smapi-internal або корені), бібліотеки System.* і netstandard.dll.
+- Локальна тека Android references: StardewValley.dll, MonoGame.Framework.dll, StardewValley.GameData.dll.
+- Локальний Mono.Cecil.dll, сумісний із використовуваним runtime.
+
+Не додавайте бібліотеки гри, SMAPI чи сторонні бінарні залежності до репозиторію.
+
+## Компіляція та тести
+
+Команда, визначена в оригінальному build.sh:
+
+```bash
+cd src/engines
+bash build.sh "/path/to/PC game" "/path/to/android-references" "/path/to/Mono.Cecil.dll"
+```
+
+Якщо працюєте з окремим архівом, перейдіть до теки, де лежить build.sh. За потреби можна явно вказати Roslyn через змінну середовища `CSC_OVERRIDE` (шлях до csc.dll). Скрипт сам знаходить компілятор встановленого SDK, якщо змінна не задана.
+
+Скрипт спочатку компілює й запускає обидва набори тестів, потім збирає універсальні завантажувачі та платформні DLL, нормалізує API-посилання і копіює маніфести, конфігурацію та README_UK.md. Результати:
+
+- `build/test_results.txt` — тести типографіки.
+- `build/bridge_test_results.txt` — тести мовних налаштувань.
+- `dist/Ukrainska Dolyna - Hyphenation/` та `dist/Ukrainska Dolyna - Language Bridge/` — готові компоненти.
+
+Теки build/ і dist/ є локальними результатами, не частиною вихідного коду. Для RC8 за попереднім журналом збірки пройдено 221 тест типографіки та 9 тестів Language Bridge. Повторна компіляція після імпорту ще не виконувалася.
+
+## Межі ліцензії
+
+Власний код, власні скрипти та тести: MIT у межах прав автора. `dictionary.tsv`, `manual_words.txt` та інші мовні дані зберігаються разом із вихідними матеріалами за рішенням автора для резервування й відтворення збірки, але не стають MIT-ліцензованими внаслідок імпорту. Публічне поширення потребує відповідних прав. Див. [LICENSE_SCOPE.md](LICENSE_SCOPE.md). Тег та архіви RC8 не змінюються.
 
 ## English
 
-The verified RC8 engine source is published as a separate release ZIP. Source-tree migration is pending. Use the published SHA-256 above, inspect the archive outside the working tree and preserve its relative build paths. Do not commit game assemblies, SMAPI binaries, generated binaries or materials with unverified redistribution rights. The original code is MIT subject to the repository's license scope. Exact build and test commands must be derived from the inspected source scripts; this document does not claim a reproducible build has been verified.
+The RC8 engine source archive is the reference for a byte-preserving import into src/engines. Preserve the original directory layout, including dictionary data (outside the MIT license scope). Run bash build.sh with the PC game directory, Android reference directory and Mono.Cecil.dll path. The script runs both test suites and produces platform-specific and universal modules under dist/. Game assemblies and generated output must remain local. A fresh build from the imported Git tree has not yet been verified.
