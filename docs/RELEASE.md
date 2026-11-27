@@ -1,3 +1,34 @@
+# Публічний реліз RC8
+
+Запланований тег: `v1.0.0-rc.8`. Тип GitHub Release: Pre-release. Автор: PylSerg. Статус: пакет підготовлено, публікація очікується.
+
+## Архіви RC8
+
+- Ukrainska_Dolyna_RC8_alpha22_alpha3_Universal.zip
+- Ukrainska_Dolyna_Localization_1.0.0-rc.8_Universal.zip
+- Ukrainska_Dolyna_Hyphenation_0.1.0-alpha.22_Universal.zip
+- Ukrainska_Dolyna_Language_Bridge_0.1.0-alpha.3_Universal.zip
+- Ukrainska_Dolyna_Engines_alpha22_alpha3_source.zip
+- Ukrainska_Dolyna_RC8_alpha22_Release_Notes.md
+
+Завантажувати готові архіви з RC8 Publication Kit без змін DLL. Додати SHA256SUMS.txt з контрольними сумами фактично завантажених файлів. Скрипт scripts/package_release.py призначений для старого переходу RC6 до 1.0.0; не використовувати для RC8.
+
+## Контрольний список RC8
+
+- [x] Автор підтвердив візуальне тестування alpha.22 на Linux/Steam та Android/SMAPI.
+- [x] За журналом збірки пройдено 230 автоматизованих тестів.
+- [x] Звірено 591 назву меблів і ліміт 30 символів.
+- [x] Автоматична детальна діагностика вимкнена за замовчуванням.
+- [ ] Окремі фінальні журнали SMAPI alpha.22 (не надано).
+- [ ] Створити GitHub Pre-release з тегом v1.0.0-rc.8 та додати готові файли.
+- [ ] Звірити SHA-256 опублікованих архівів.
+- [ ] Оновити Nexus Mods.
+- [ ] Зафіксувати факт публікації у README.
+
+Межі ліцензії та авторство залишаються незмінними: див. [LICENSE_SCOPE.md](../LICENSE_SCOPE.md). Не включати бібліотеки гри, SMAPI або Content Patcher до релізних архівів. Windows та R36H для RC8 окремо не перевірені.
+
+---
+
 # Перший публічний реліз RC6
 
 Тег: `v1.0.0-rc.6`. Тип GitHub Release: Pre-release. Автор: PylSerg.
