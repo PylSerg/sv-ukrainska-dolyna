@@ -3,3 +3,32 @@ dist/
 **/obj/
 __pycache__/
 *.zip
+
+# Generated builds and local tooling
+**/TestResults/
+.vs/
+*.user
+*.suo
+*.nupkg
+*.pdb
+*.dll
+*.exe
+*.so
+*.dylib
+*.apk
+*.xnb
+
+# Local game and platform reference files (never redistribute)
+**/game-references/
+**/local-references/
+**/reference-dlls/
+**/Stardew Valley/
+**/smapi-internal/
+
+# Keep dictionary out of the MIT source tree until its rights are reviewed
+**/dictionary.tsv
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
