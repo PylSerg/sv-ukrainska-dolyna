@@ -36,6 +36,8 @@
 
 ## Встановлення
 
+[Українськомовний посібник у Steam Community](https://steamcommunity.com/sharedfiles/filedetails/?id=3846611737) — покрокові інструкції для Windows, Linux, Android та R36H / PortMaster, знімки екрана та зворотний зв’язок.
+
 1. Встановіть сумісні [SMAPI](https://smapi.io/) та [Content Patcher](https://www.nexusmods.com/stardewvalley/mods/1915) 2.8.0 або новіший. Рушії розраховані на гру від 1.6.15.
 2. Закрийте гру, зробіть резервну копію збережень, приберіть попередні копії модів і CLF/CLBF при переході на власний місток.
 3. Розпакуйте потрібні теки модулів безпосередньо в Mods. Залиште структуру platform/ незмінною.
@@ -61,5 +63,7 @@ Ukrainska Dolyna is an independent Ukrainian localization for vanilla Stardew Va
 First public release candidate, published on November 26, 2026: Localization 1.0.0-rc.6, Hyphenation 0.1.0-alpha.15, Language Bridge 0.1.0-alpha.3. The author reports successful RC6 testing on Windows/Steam, Linux/Steam, Android/SMAPI and R36H V21/ArkOS/PortMaster. This does not constitute exhaustive compatibility certification; macOS and multiplayer are not fully tested.
 
 Install compatible SMAPI and Content Patcher 2.8.0+, place the required module folders in Mods, launch through SMAPI and select Ukrainian. Android requires Language Bridge; desktop does not. Hyphenation is optional. Do not disable Windows security protections solely to load a mod.
+
+See the [Steam Community installation guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3846611737) (in Ukrainian) for step-by-step instructions and screenshots.
 
 Author: PylSerg. Substantial generative AI involvement (ChatGPT): translation, code, graphical edits, documentation and promotional media. The author made editorial and technical decisions and performed runtime testing. Original game and assets belong to their respective rights holders. Release archives and engine source are available on [GitHub](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.6); the universal package is also available on [Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/56073). Original engine code is offered under MIT, subject to the [license scope](LICENSE_SCOPE.md). The author has elected to retain existing fonts and graphics; explicit redistribution permission has not been established.
