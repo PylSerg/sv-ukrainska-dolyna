@@ -4,12 +4,12 @@
 
 Автор: **PylSerg**
 
-> 🌻 Підготовлено **1.0.0-rc.8 (Pre-release)** з Hyphenation alpha.22. Автор підтвердив візуальні тести на Linux/Steam та Android/SMAPI. Архіви RC8 очікують публікації в GitHub Releases. Перший публічний реліз RC6 опубліковано 26.11.2026.
+> 🌻 [**1.0.0-rc.8 (Pre-release)**](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.8) з Hyphenation alpha.22 опубліковано на GitHub 28.11.2026 (за київським часом). Автор підтвердив візуальні тести на Linux/Steam та Android/SMAPI. Перший публічний реліз RC6 опубліковано 26.11.2026.
 
 ## Завантаження / Downloads
 
 - [Nexus Mods — універсальна збірка](https://www.nexusmods.com/stardewvalley/mods/56073)
-- [GitHub Releases — універсальні збірки, окремі компоненти, вихідний код рушіїв і контрольні суми](https://github.com/PylSerg/sv-ukrainska-dolyna/releases)
+- [GitHub Release RC8 — універсальна збірка, окремі компоненти та вихідний код рушіїв](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.8)
 
 Для звичайного встановлення достатньо одного універсального архіву та необхідних залежностей SMAPI і Content Patcher.
 
@@ -68,7 +68,7 @@ Stardew Valley та оригінальні ресурси: ConcernedApe. SMAPI �
 
 Ukrainska Dolyna is an independent Ukrainian localization for vanilla Stardew Valley 1.6, with optional Ukrainian hyphenation and an Android language selector bridge. It adds a separate Ukrainian language rather than replacing an existing language.
 
-RC8 is prepared for publication: Localization 1.0.0-rc.8, Hyphenation 0.1.0-alpha.22, Language Bridge 0.1.0-alpha.3. The author confirms visual testing on Linux/Steam and Android/SMAPI. The update reviews 591 furniture names (149 revised), improves special-order signatures and tooltip wrapping, and aligns melee weapon and scythe descriptions with tooltip width on both platforms. The first public release candidate RC6 was published on November 26, 2026. The author reports successful RC6 testing on Windows/Steam, Linux/Steam, Android/SMAPI and R36H V21/ArkOS/PortMaster. This does not constitute exhaustive compatibility certification; macOS and multiplayer are not fully tested.
+[RC8 was published on GitHub](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.8) on November 27, 2026 (UTC; November 28 in Kyiv): Localization 1.0.0-rc.8, Hyphenation 0.1.0-alpha.22, Language Bridge 0.1.0-alpha.3. The author confirms visual testing on Linux/Steam and Android/SMAPI. The update reviews 591 furniture names (149 revised), improves special-order signatures and tooltip wrapping, and aligns melee weapon and scythe descriptions with tooltip width on both platforms. The first public release candidate RC6 was published on November 26, 2026. The author reports successful RC6 testing on Windows/Steam, Linux/Steam, Android/SMAPI and R36H V21/ArkOS/PortMaster. This does not constitute exhaustive compatibility certification; macOS and multiplayer are not fully tested.
 
 Install compatible SMAPI and Content Patcher 2.8.0+, place the required module folders in Mods, launch through SMAPI and select Ukrainian. Android requires Language Bridge; desktop does not. Hyphenation is optional. Do not disable Windows security protections solely to load a mod.
 

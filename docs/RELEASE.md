@@ -1,6 +1,6 @@
 # Публічний реліз RC8
 
-Запланований тег: `v1.0.0-rc.8`. Тип GitHub Release: Pre-release. Автор: PylSerg. Статус: пакет підготовлено, публікація очікується.
+Тег: `v1.0.0-rc.8`. Тип GitHub Release: Pre-release. Автор: PylSerg. [Опубліковано](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.8) 28.11.2026 за київським часом (27.11.2026 22:10:47 UTC).
 
 ## Архіви RC8
 
@@ -9,9 +9,8 @@
 - Ukrainska_Dolyna_Hyphenation_0.1.0-alpha.22_Universal.zip
 - Ukrainska_Dolyna_Language_Bridge_0.1.0-alpha.3_Universal.zip
 - Ukrainska_Dolyna_Engines_alpha22_alpha3_source.zip
-- Ukrainska_Dolyna_RC8_alpha22_Release_Notes.md
 
-Завантажувати готові архіви з RC8 Publication Kit без змін DLL. Додати SHA256SUMS.txt з контрольними сумами фактично завантажених файлів. Скрипт scripts/package_release.py призначений для старого переходу RC6 до 1.0.0; не використовувати для RC8.
+П’ять ZIP наявні в GitHub Release. GitHub повертає SHA-256 для кожного; окремого SHA256SUMS.txt у релізі немає. Незалежне звірення з локальними архівами ще не проведено. Скрипт scripts/package_release.py призначений для старого переходу RC6 до 1.0.0; не використовувати для RC8.
 
 ## Контрольний список RC8
 
@@ -20,10 +19,10 @@
 - [x] Звірено 591 назву меблів і ліміт 30 символів.
 - [x] Автоматична детальна діагностика вимкнена за замовчуванням.
 - [ ] Окремі фінальні журнали SMAPI alpha.22 (не надано).
-- [ ] Створити GitHub Pre-release з тегом v1.0.0-rc.8 та додати готові файли.
+- [x] GitHub Pre-release з тегом v1.0.0-rc.8 опубліковано; наявні п’ять ZIP.
 - [ ] Звірити SHA-256 опублікованих архівів.
 - [ ] Оновити Nexus Mods.
-- [ ] Зафіксувати факт публікації у README.
+- [x] Зафіксовано факт публікації у README.
 
 Межі ліцензії та авторство залишаються незмінними: див. [LICENSE_SCOPE.md](../LICENSE_SCOPE.md). Не включати бібліотеки гри, SMAPI або Content Patcher до релізних архівів. Windows та R36H для RC8 окремо не перевірені.
 

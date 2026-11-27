@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0-rc.8 — 2026-11-28 (pre-release, prepared for publication)
+## 1.0.0-rc.8 — 2026-11-28 (GitHub pre-release)
 
 - Localization 1.0.0-rc.8; Hyphenation 0.1.0-alpha.22; Language Bridge 0.1.0-alpha.3.
 - Звірено 591 назву меблів за англійським оригіналом, оновлено 149; дотримано ліміт 30 символів.
@@ -11,7 +11,7 @@
 - Узгоджено ширину описів зброї та кіс із рамкою підказки на ПК та Android.
 - Команда `uvhi` зберігає історію підказок; автоматична детальна Android-діагностика вимкнена за замовчуванням.
 - За збереженим журналом збірки: 230 успішних автоматизованих тестів. Автор підтвердив візуальні тести alpha.22 на Linux/Steam та Android/SMAPI; окремі фінальні журнали alpha.22 не надано. Windows і R36H для RC8 окремо не перевірені.
-- Підготовлено публічні архіви без перекомпіляції та змін внутрішніх файлів протестованих збірок.
+- Публічні архіви підготовлено без перекомпіляції та змін внутрішніх файлів протестованих збірок; п’ять ZIP опубліковано в [GitHub Release RC8](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.8).
 
 English: furniture terminology review, improved special-order signatures, single-pass catalogue formatting, stricter tooltip hyphenation, desktop and Android melee tooltip width alignment, and opt-in Android diagnostics. Author-confirmed visual tests on Linux and Android.
 
