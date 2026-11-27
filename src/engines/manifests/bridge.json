@@ -1,0 +1,22 @@
+{
+  "Name": "Ukrainska Dolyna - Language Bridge",
+  "Author": "PylSerg",
+  "Version": "0.1.0-alpha.3",
+  "Description": "Universal dispatcher; Android language menu and saved Ukrainian choice, no patches on desktop.",
+  "UniqueID": "UkrainianValley.LanguageBridge",
+  "EntryDll": "UkrainianValley.LanguageBridge.dll",
+  "MinimumApiVersion": "4.0.0",
+  "MinimumGameVersion": "1.6.15",
+  "Dependencies": [
+    {
+      "UniqueID": "Pathoschild.ContentPatcher",
+      "MinimumVersion": "2.8.0",
+      "IsRequired": true
+    },
+    {
+      "UniqueID": "UkrainianValley.Localization",
+      "MinimumVersion": "1.0.0-rc.5",
+      "IsRequired": true
+    }
+  ]
+}

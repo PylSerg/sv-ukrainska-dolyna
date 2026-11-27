@@ -1,0 +1,5 @@
+# Hyphenation 0.1.0-alpha.17 (test)
+- Android: for furniture IDs (F)1308 and (F)1226 only, use the raw localized description instead of caching the native 320px pre-wrap. Render-facing getDescription reads raw text and uses the native parser once at getDescriptionWidth(), with discretionary hyphenation suppressed. Existing cached breaks are bypassed. Native fallback on unsupported input/error; no game asset changes.
+- Android: observe catalogue tooltip calls and matching native parseText calls; keep up to 12 distinct timestamped historical records. No additional renderer rewrites. Other item IDs retain alpha.16 routing.
+- Both platforms: uvhi / inspect includes current-frame report, explicitly historical last eligible UI measurement, and catalogue call history, also written to hyphen-inspect.txt. History cleared on explicit clear, settings change or return to title.
+- Build: desktop and Android compiled against supplied game assemblies. 205 typography checks and 9 unchanged bridge policy checks passed. No device runtime test; desktop warning CS0169 unchanged.

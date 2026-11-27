@@ -1,0 +1,11 @@
+{
+  "Enabled": true,
+  "DialogueEnabled": true,
+  "LetterEnabled": true,
+  "KeepPrepositionsTogether": false,
+  "MinimumFragmentLength": 2,
+  "AllowConsecutiveHyphens": true,
+  "UiEnabled": true,
+  "CompactSpriteSpacing": true,
+  "AutomaticAndroidDiagnostics": false
+}
