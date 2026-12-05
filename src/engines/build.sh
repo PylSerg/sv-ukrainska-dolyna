@@ -15,16 +15,16 @@ fi
 HARMONY="$PC/smapi-internal/0Harmony.dll"; [[ -f "$HARMONY" ]] || HARMONY="$PC/0Harmony.dll"
 for f in "$CSC" "$HARMONY" "$PC/Stardew Valley.dll" "$PC/StardewModdingAPI.dll" "$PC/MonoGame.Framework.dll" "$ANDROID/StardewValley.dll" "$ANDROID/MonoGame.Framework.dll" "$ANDROID/StardewValley.GameData.dll" "$CECIL"; do [[ -f "$f" ]] || { echo "Missing: $f" >&2; exit 1; }; done
 F=(-nologo -noconfig -nostdlib+ -langversion:10 -nullable:enable)
-C=("-r:$PC/System.Private.CoreLib.dll" "-r:$PC/System.Runtime.dll" "-r:$PC/System.Collections.dll" "-r:$PC/System.Text.RegularExpressions.dll")
+C=("-r:$PC/System.Private.CoreLib.dll" "-r:$PC/System.Runtime.dll" "-r:$PC/System.Collections.dll" "-r:$PC/System.Text.RegularExpressions.dll" "-r:$PC/System.Linq.dll")
 API=("-r:$PC/StardewModdingAPI.dll" "-r:$HARMONY")
-DESKTOP=("-r:$PC/Stardew Valley.dll" "-r:$PC/MonoGame.Framework.dll")
-MOBILE=("-r:$ANDROID/StardewValley.dll" "-r:$ANDROID/MonoGame.Framework.dll")
+DESKTOP=("-r:$PC/Stardew Valley.dll" "-r:$PC/MonoGame.Framework.dll" "-r:$PC/System.Reflection.Emit.ILGeneration.dll" "-r:$PC/System.Reflection.Primitives.dll")
+MOBILE=("-r:$ANDROID/StardewValley.dll" "-r:$ANDROID/MonoGame.Framework.dll" "-r:$PC/System.Reflection.Emit.ILGeneration.dll" "-r:$PC/System.Reflection.Primitives.dll")
 OUT="$ROOT/dist"; H="$OUT/Ukrainska Dolyna - Hyphenation"; B="$OUT/Ukrainska Dolyna - Language Bridge"
 mkdir -p "$ROOT/build" "$H/platform" "$B/platform"
 compile(){ dotnet "$CSC" "${F[@]}" "$@"; }
 run(){ dotnet exec --runtimeconfig "$(dirname "$CSC")/csc.runtimeconfig.json" "$@"; }
 RESOURCE="-resource:$ROOT/dictionary.tsv,UkrainianValley.Dictionary.tsv"
-compile -target:exe "-out:$ROOT/build/Tests.dll" "${C[@]}" "-r:$PC/System.Console.dll" "-r:$PC/System.Linq.dll" "$RESOURCE" hyphen/Hyphenator.cs hyphen/UiContext.cs hyphen/SpriteSpacing.cs hyphen/Inspection.cs tests.cs
+compile -target:exe "-out:$ROOT/build/Tests.dll" "${C[@]}" "-r:$PC/System.Console.dll" "-r:$PC/System.Linq.dll" "$RESOURCE" hyphen/Hyphenator.cs hyphen/UiContext.cs hyphen/SpriteSpacing.cs hyphen/Inspection.cs hyphen/TextShadowPolicy.cs tests.cs
 run "$ROOT/build/Tests.dll" | tee "$ROOT/build/test_results.txt"
 compile -target:exe "-out:$ROOT/build/BridgeTests.dll" "${C[@]}" "-r:$PC/System.Console.dll" bridge/LanguagePreference.cs bridge_tests.cs
 run "$ROOT/build/BridgeTests.dll" | tee "$ROOT/build/bridge_test_results.txt"

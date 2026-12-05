@@ -1,3 +1,30 @@
+# RC10 / alpha.29
+
+Тег: `v1.0.0-rc.10`. Тип: Pre-release. [Опублікований реліз](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.10).
+
+## Опублікований архів
+
+- `Ukrainska_Dolyna_RC10_alpha29_alpha3_Universal.zip` — SHA-256: `44661270f38ff079af5d5f6719c7b45038c016ee46198e2aa57821ddaeaeffed`.
+
+Вихідний код рушіїв доступний у `src/engines/` гілки main. Інші підготовлені ZIP та SHA256SUMS.txt ще не прикріплено до релізу. Не використовувати старий scripts/package_release.py для RC10.
+
+## Зміни та перевірки
+
+- Localization 1.0.0-rc.10; Hyphenation 0.1.0-alpha.29; Language Bridge 0.1.0-alpha.3.
+- Глобальна корекція інтервалів літер і, І, ї, Ї, одиночних міжслівних пробілів і пар із комою/крапкою.
+- Узгоджене вимірювання, центрування та перенесення тексту.
+- Вимкнення тіней тексту для української локалі (`DisableTextShadows: true`); параметр дозволяє повернути штатне відображення.
+- Оновлено три шаблони зачинених дверей з Ukrainska Dolyna Plus із гендерними підстановками; «кімнати» замість «спальні».
+- Скорочено назву «Покинутий JojaMart» (два записи) та відновлено дворядковий напис «Назва ферми».
+- За результатами збірки alpha.29: 350 автоматизованих перевірок типографіки та 9 перевірок мовного містка. Автор підтвердив візуальне вимкнення тіней на дошці спеціальних замовлень на ПК; alpha.28 перевірено на Android, встановлено 6/6 indexed spacing hooks без помилок у наданому журналі. Alpha.29 на Android і повне охоплення нестандартних тіней ще не підтверджено.
+- Опубліковано [RC10 Pre-release](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.10); універсальний ZIP звірено за SHA-256. Вихідний код усіх 53 файлів alpha.29 + alpha.3 імпортовано до `src/engines/` із перевіркою Git-хешів.
+
+English: Ukrainian glyph spacing, single interior spaces, comma/period kerning, consistent measurement and wrapping, configurable text-shadow suppression and six localization corrections. Author-confirmed desktop visual test of shadow suppression; Android runtime confirmed for alpha.28 only.
+
+Межі ліцензії залишаються незмінними: [LICENSE_SCOPE.md](../LICENSE_SCOPE.md). Не включати бібліотеки гри чи сторонні залежності до репозиторію.
+
+---
+
 # Публічний реліз RC8
 
 Тег: `v1.0.0-rc.8`. Тип GitHub Release: Pre-release. Автор: PylSerg. [Опубліковано](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.8) 28.11.2026 за київським часом (27.11.2026 22:10:47 UTC).

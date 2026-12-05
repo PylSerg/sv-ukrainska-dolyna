@@ -1,0 +1,21 @@
+Android 1.6.15.3: metadata inspection, not execution.
+Game assembly SHA256: 09a67870cbc4a31fa255b534012f3f55809725c5588892c2431eadfcd71cfbee
+Utility.drawTextWithShadow: 2 overloads, float shadowIntensity; each has 3 shadow draws and one foreground DrawString.
+Utility.drawTextWithColoredShadow: 1 overload, Color shadowColor; 3 shadow draws and one foreground.
+Utility.drawMultiLineTextWithShadow calls Utility.drawTextWithShadow.
+SpecialOrdersBoard.DrawQuestDetails: 7 calls to Utility.drawTextWithShadow; separate drawWithShadow texture calls remain untouched.
+SpecialOrdersBoard.draw: 2 calls to Utility.drawTextWithShadow.
+IClickableMenu.drawHoverText: 2 overloads with textShadowColor parameter; non-direct default fallback handled by parameter prefix.
+SpriteText.shadowAlpha: Single field, 3 direct glyph-shadow loads.
+Named text shadow fields: 41 loads, 40 matching direct candidate patterns; one indirect tooltip default color.
+No global shadowTexture changes, no modifications to drawWithShadow or drawBoldText.
+StardewValley.Game1::drawDialogueBox (0x060031a7): 3/3 direct candidate sites; IL_0d0b match, IL_0d37 match, IL_0d63 match
+StardewValley.Item::drawTooltip (0x06003867): 3/3 direct candidate sites; IL_0058 match, IL_0095 match, IL_00d2 match
+StardewValley.Utility::drawTextWithShadow (0x0600424a): 3/3 direct candidate sites; IL_00b9 match, IL_0101 match, IL_013f match
+StardewValley.Utility::drawTextWithShadow (0x0600424b): 3/3 direct candidate sites; IL_0097 match, IL_00df match, IL_011d match
+StardewValley.BellsAndWhistles.SpriteText::drawString (0x06005d48): 3/3 direct candidate sites; IL_0d1e match, IL_0d6f match, IL_0dc0 match
+StardewValley.Menus.CollectionsPage::draw (0x06006037): 4/4 direct candidate sites; IL_088a match, IL_08c9 match, IL_0aa0 match, IL_0af5 match
+StardewValley.Menus.IClickableMenu::drawHoverText (0x060061b2): 0/1 direct candidate sites; IL_006a not direct
+StardewValley.Menus.IClickableMenu::drawMobileTextPanel (0x060061b5): 10/10 direct candidate sites; IL_01ef match, IL_0220 match, IL_0283 match, IL_02b1 match, IL_138c match, IL_13cb match, IL_140a match, IL_1621 match, IL_164f match, IL_167d match
+StardewValley.Menus.JunimoNoteMenu::draw (0x06006265): 9/9 direct candidate sites; IL_06db match, IL_074a match, IL_07b9 match, IL_0a90 match, IL_0b05 match, IL_0b7a match, IL_0e62 match, IL_0ecd match, IL_0f38 match
+StardewValley.Menus.LocalCoopJoinMenu::draw (0x060062f7): 2/2 direct candidate sites; IL_017e match, IL_01b4 match

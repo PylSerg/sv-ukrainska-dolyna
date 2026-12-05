@@ -1,0 +1,8 @@
+# Hyphenation 0.1.0-alpha.27 — universal test
+
+- Replace dialog/letter/portrait-only glyph scopes with a single global Ukrainian-locale SpriteText offset policy. The native measurement, drawing, wrapping and centered labels call the same offset method on both examined game assemblies.
+- Apply a conservative -1 native pixel per edge to і, І, ї, Ї, only for a native zero offset and an independently verified glyph. No additional -2 glyph correction was assumed. ASCII space compaction remains scoped to eligible dialogue/letter text. Existing wrapping policy is unchanged.
+- Verify internal, leading, terminal, repeated and punctuation width reductions; report mixed pairs and spaces. Width probes are not pixel-level rendering tests.
+- Remove the portrait-specific transpiler; native centering now uses global metrics. Respect the existing CompactUkrainianGlyphs option and glyphs-on/off commands. Existing dialogue/letter layout caches include the verified mask.
+- Build: Roslyn 4.3.1 + game .NET 6 runtime; universal loader, desktop and Android payloads compiled. 279 typography checks, 9 bridge policy checks, 8 static metadata checks per platform, desktop assembly loading/instantiation passed. Desktop compilation retains the unused mobileLetterWidth field warning.
+- Runtime Harmony installation and game rendering on both platforms are unverified in this environment. Android is compiled with Android game references and desktop SMAPI/Harmony references; the SMAPI reference floor is normalized as before. No changes to Localization RC8 or Language Bridge alpha.3. SpriteFont/BMFont metrics are outside this patch.

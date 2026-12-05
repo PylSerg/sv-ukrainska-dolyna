@@ -4,43 +4,43 @@
 
 Автор: **PylSerg**
 
-> 🌻 [**1.0.0-rc.8 (Pre-release)**](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.8) з Hyphenation alpha.22 опубліковано на GitHub 28.11.2026 (за київським часом). Автор підтвердив візуальні тести на Linux/Steam та Android/SMAPI. Перший публічний реліз RC6 опубліковано 26.11.2026.
+> 🌻 [**1.0.0-rc.10 (Pre-release)**](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.10) · Hyphenation alpha.29, Language Bridge alpha.3. Оновлення типографіки та читабельності.
 
 ## Завантаження / Downloads
 
 - [Nexus Mods — універсальна збірка](https://www.nexusmods.com/stardewvalley/mods/56073)
-- [GitHub Release RC8 — універсальна збірка, окремі компоненти та вихідний код рушіїв](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.8)
+- [GitHub Release RC10 — універсальна збірка](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.10)
 
 Для звичайного встановлення достатньо одного універсального архіву та необхідних залежностей SMAPI і Content Patcher.
 
-## Компоненти RC8
+## Компоненти RC10
 
 | Компонент | Версія | Призначення |
 | --- | --- | --- |
-| Localization | 1.0.0-rc.8 | Український текст та графічні ресурси |
-| Hyphenation | 0.1.0-alpha.22 | Адаптивні переноси слів та типографіка (необов’язковий) |
+| Localization | 1.0.0-rc.10 | Український текст та графічні ресурси |
+| Hyphenation | 0.1.0-alpha.29 | Адаптивні переноси слів та типографіка (необов’язковий) |
 | Language Bridge | 0.1.0-alpha.3 | Вибір української мови на Android |
 
 Українська додається як окрема мова `uk`, без заміни штатних мов. За аудитом пакета: 13 370 текстових записів та 162 графічні патчі. Сторонні моди не перекладаються. Рушій переносів використовує словник із 19 421 слова.
 
 ## Сумісність
 
-| Платформа | RC6 | RC8 + alpha.22 |
-| --- | --- | --- |
-| Windows / Steam | Пройдено | Окремо не перевірено |
-| Linux / Steam | Пройдено | Візуальний тест пройдено |
-| Android / SMAPI | Пройдено | Візуальний тест пройдено |
-| R36H V21 / ArkOS / PortMaster | Пройдено | Окремо не перевірено |
+| Платформа | Результати тестування |
+| --- | --- |
+| ПК | RC10; автор підтвердив візуальне вимкнення тіней alpha.29 на дошці спецзамовлень |
+| Android / SMAPI | alpha.28: практичний тест пройдено; alpha.29: зібрано, runtime ще не підтверджено |
+| Windows / Steam, R36H / ArkOS / PortMaster | RC6 перевірено; окреме тестування RC10 не підтверджено |
+| macOS / мультиплеєр | Повністю не перевірені |
 
-Це практичні результати автора, не вичерпна перевірка всіх версій гри, SMAPI, сюжетних гілок або інших модів. macOS та мультиплеєр повністю не перевірені.
+Це результати окремих сценаріїв, не вичерпна перевірка всіх версій гри, сюжетних гілок та модів.
 
-## Що нового в RC8
+## Що нового в RC10
 
-- Звірено 591 назву меблів; оновлено 149 назв, усі вкладаються в 30 символів.
-- Покращено описи шпалер і назву підлогового покриття, оформлення дев’яти підписів спеціальних замовлень.
-- Усунено повторне форматування описів каталогів та зайві переноси в підказках предметів.
-- Узгоджено ширину описів зброї та кіс із рамками підказок на ПК та Android.
-- Удосконалено `uvhi`; автоматична детальна Android-діагностика вимкнена за замовчуванням.
+- Глобальна корекція відступів українських вузьких літер, міжслівних пробілів та пар із комою/крапкою.
+- Узгоджене вимірювання, центрування та перенесення тексту.
+- Вимкнення тіней тексту для локалі `uk` (`DisableTextShadows: true`).
+- Оновлені повідомлення про зачинені двері, «Покинутий JojaMart» та дворядковий напис «Назва ферми».
+- 350 перевірок типографіки та 9 перевірок мовного містка у збірці alpha.29.
 
 ## Встановлення
 
@@ -75,7 +75,7 @@ The engine sources, dictionary data, tests and build tooling are tracked in `src
 
 Ukrainska Dolyna is an independent Ukrainian localization for vanilla Stardew Valley 1.6, with optional Ukrainian hyphenation and an Android language selector bridge. It adds a separate Ukrainian language rather than replacing an existing language.
 
-[RC8 was published on GitHub](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.8) on November 27, 2026 (UTC; November 28 in Kyiv): Localization 1.0.0-rc.8, Hyphenation 0.1.0-alpha.22, Language Bridge 0.1.0-alpha.3. The author confirms visual testing on Linux/Steam and Android/SMAPI. The update reviews 591 furniture names (149 revised), improves special-order signatures and tooltip wrapping, and aligns melee weapon and scythe descriptions with tooltip width on both platforms. The first public release candidate RC6 was published on November 26, 2026. The author reports successful RC6 testing on Windows/Steam, Linux/Steam, Android/SMAPI and R36H V21/ArkOS/PortMaster. This does not constitute exhaustive compatibility certification; macOS and multiplayer are not fully tested.
+[RC10 pre-release](https://github.com/PylSerg/sv-ukrainska-dolyna/releases/tag/v1.0.0-rc.10): Localization 1.0.0-rc.10, Hyphenation 0.1.0-alpha.29, Language Bridge 0.1.0-alpha.3. Ukrainian glyph spacing, punctuation kerning, single interior spaces, configurable text-shadow suppression, and six localization corrections. The author verified the desktop special-orders board visually with alpha.29 and Android runtime with alpha.28. Android alpha.29 runtime and complete coverage of custom shadows remain unverified. Earlier RC8 and RC6 releases remain available; see CHANGELOG.md.
 
 Install compatible SMAPI and Content Patcher 2.8.0+, place the required module folders in Mods, launch through SMAPI and select Ukrainian. Android requires Language Bridge; desktop does not. Hyphenation is optional. Do not disable Windows security protections solely to load a mod.
 

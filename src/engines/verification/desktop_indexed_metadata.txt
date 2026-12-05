@@ -1,0 +1,23 @@
+PASS: complete set of native SpriteText offset consumers
+PASS: getWidthOfString: two exact string[index] offset calls
+PASS: getWidthOfString: no branch directly to replaced call
+PASS: getWidthOfString: no exception boundary on replaced instructions
+PASS: getHeightOfString: two exact string[index] offset calls
+PASS: getHeightOfString: no branch directly to replaced call
+PASS: getHeightOfString: no exception boundary on replaced instructions
+PASS: getSubstringBeyondHeight: two exact string[index] offset calls
+PASS: getSubstringBeyondHeight: no branch directly to replaced call
+PASS: getSubstringBeyondHeight: no exception boundary on replaced instructions
+PASS: getIndexOfSubstringBeyondHeight: two exact string[index] offset calls
+PASS: getIndexOfSubstringBeyondHeight: no branch directly to replaced call
+PASS: getIndexOfSubstringBeyondHeight: no exception boundary on replaced instructions
+PASS: drawString: two exact string[index] offset calls
+PASS: drawString: no branch directly to replaced call
+PASS: drawString: no exception boundary on replaced instructions
+PASS: positionOfNextSpace: two exact string[index] offset calls
+PASS: positionOfNextSpace: no branch directly to replaced call
+PASS: positionOfNextSpace: no exception boundary on replaced instructions
+PASS: compiled indexed transpiler
+PASS: stack-compatible left/right wrappers
+PASS: probe flags restored in finally
+Game: Stardew Valley, Version=1.6.15.24356, Culture=neutral, PublicKeyToken=null

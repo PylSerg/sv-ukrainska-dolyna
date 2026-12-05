@@ -1,0 +1,5 @@
+UkrainianValley.Hyphenation: SMAPI reference floor 4.0.0.0
+UkrainianValley.LanguageBridge: SMAPI reference floor 4.0.0.0
+UkrainianValley.Hyphenation.Android: SMAPI reference floor 4.0.0.0
+UkrainianValley.LanguageBridge.Android: SMAPI reference floor 4.0.0.0
+Built both modules in /mnt/data/alpha29_work/source/dist

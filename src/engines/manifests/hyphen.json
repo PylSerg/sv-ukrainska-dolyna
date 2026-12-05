@@ -1,8 +1,8 @@
 {
   "Name": "Ukrainska Dolyna - Hyphenation",
   "Author": "PylSerg",
-  "Version": "0.1.0-alpha.22",
-  "Description": "Universal Ukrainian typography; catalogue single-wrap, strict item wrapping, universal melee inventory width alignment, opt-in automatic Android diagnostics.",
+  "Version": "0.1.0-alpha.29",
+  "Description": "Universal Ukrainian typography; alpha.28 spacing and wrapping; optional removal of verified text shadows for uk.",
   "UniqueID": "UkrainianValley.Hyphenation",
   "EntryDll": "UkrainianValley.Hyphenation.dll",
   "MinimumApiVersion": "4.0.0",

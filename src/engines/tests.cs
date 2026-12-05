@@ -188,6 +188,18 @@ Check(SpriteSpacing.Verified(16,8,2),"spacing probe zoom 2");
 Check(!SpriteSpacing.Verified(24,24,3),"spacing probe rejects unchanged metric");
 Check(!SpriteSpacing.Verified(15,3,3),"spacing probe rejects alternate font");
 Check(!SpriteSpacing.Verified(24,12,float.NaN),"spacing probe rejects invalid zoom");
+Check(SpriteSpacing.GlyphOffset('і',0,true)==-1,"alpha23 compact lowercase і");
+Check(SpriteSpacing.GlyphOffset('і',0,false)==0,"alpha23 disabled glyph correction");
+Check(SpriteSpacing.GlyphOffset('і',-1,true)==-1,"alpha23 preserves native nonzero offset");
+Check(SpriteSpacing.GlyphOffset('і',1,true)==1,"alpha23 preserves native positive offset");
+Check("iIлм ".All(c=>SpriteSpacing.GlyphOffset(c,0,true)==0),"alpha23 other glyphs untouched");
+Check(SpriteSpacing.VerifiedGlyph(48,42,42,3),"alpha23 measured correction at zoom 3");
+Check(SpriteSpacing.VerifiedGlyph(32,28,28,2),"alpha23 measured correction at zoom 2");
+Check(!SpriteSpacing.VerifiedGlyph(48,48,42,3),"alpha23 reject inactive hook");
+Check(!SpriteSpacing.VerifiedGlyph(42,36,42,3),"alpha23 reject no native excess");
+Check(!SpriteSpacing.VerifiedGlyph(48,42,45,3),"alpha23 reject narrower than Latin reference");
+Check(!SpriteSpacing.VerifiedGlyph(48,42,42,float.NaN),"alpha23 reject invalid zoom");
+Check(!SpriteSpacing.VerifiedGlyph(48,42,42,0),"alpha23 reject zero zoom");
 Check(SpriteSpacing.SafePage("Вітаю!^^  -Мер Льюїс"),"spacing page with paragraph and signature");
 Check(!SpriteSpacing.SafePage("Лист %item"),"spacing page rejects item marker");
 Check(!SpriteSpacing.SafePage("Лист $h"),"spacing page rejects dialogue marker");
@@ -267,4 +279,106 @@ Check(UiContext.InventoryWeaponDescriptionWidth(272,800)==512, "experimental wid
 Check(UiContext.InventoryWeaponDescriptionWidth(272, 400) == 444, "desktop equivalent six-label geometry reserves padding");
 Check(UiContext.InventoryWeaponDescriptionWidth(272, float.PositiveInfinity) == 272, "infinite width fails closed");
 Check(UiContext.InventoryWeaponDescriptionWidth(0, 396) == 0, "invalid native width fails closed");
-Console.WriteLine("All alpha.22 typography regression tests passed.");
+
+
+// alpha.24: exact desktop portrait-name scope.
+Check(SpriteSpacing.SafePortraitName("Емілі",999999,-1,999999,false,99999),"portrait Emily allowed");
+Check(SpriteSpacing.SafePortraitName("Лія",999999,-1,999999,false,99999),"portrait Leah allowed");
+Check(!SpriteSpacing.SafePortraitName("Пем",999999,-1,999999,false,99999),"portrait without і unchanged");
+Check(!SpriteSpacing.SafePortraitName("Емілі$h",999999,-1,999999,false,99999),"portrait marker rejected");
+Check(!SpriteSpacing.SafePortraitName("Емілі^Лія",999999,-1,999999,false,99999),"portrait line break rejected");
+Check(!SpriteSpacing.SafePortraitName("Емілі",5,-1,999999,false,99999),"portrait reveal mode rejected");
+Check(!SpriteSpacing.SafePortraitName("Емілі",999999,100,999999,false,99999),"portrait bounded width rejected");
+Check(!SpriteSpacing.SafePortraitName("Емілі",999999,-1,100,false,99999),"portrait bounded height rejected");
+Check(!SpriteSpacing.SafePortraitName("Емілі",999999,-1,999999,true,99999),"portrait Junimo rejected");
+Check(!SpriteSpacing.SafePortraitName("Емілі",999999,-1,999999,false,100),"portrait bounded centering rejected");
+
+
+
+// alpha.26: independent glyph masks and measured diaeresis advances.
+Check(SpriteSpacing.GlyphOffset('ї',0,GlyphMask.Yi)==-1,"alpha26 lowercase ї");
+Check(SpriteSpacing.GlyphOffset('Ї',0,GlyphMask.UpperYi)==-1,"alpha26 uppercase Ї");
+Check(SpriteSpacing.GlyphOffset('ї',0,GlyphMask.I)==0,"alpha26 failed ї does not affect і");
+Check(SpriteSpacing.GlyphOffset('Ї',0,GlyphMask.Yi)==0,"alpha26 independent uppercase verification");
+Check(SpriteSpacing.GlyphOffset('і',0,GlyphMask.Yi)==0,"alpha26 isolated probe does not change і");
+Check(SpriteSpacing.GlyphOffset('ї',-1,GlyphMask.All)==-1,"alpha26 preserve nonzero native");
+Check(SpriteSpacing.GlyphOffset('Ї',1,GlyphMask.All)==1,"alpha26 preserve positive native");
+Check("iIлм ".All(c=>SpriteSpacing.GlyphOffset(c,0,GlyphMask.All)==0),"alpha26 unrelated glyphs unchanged");
+Check(SpriteSpacing.GlyphOffset('ї',0,GlyphMask.None)==0,"alpha26 disabled policy");
+Check(SpriteSpacing.VerifiedDiaeresis(72,66,96,84,66,48,3),"alpha26 valid pair at zoom 3");
+Check(SpriteSpacing.VerifiedDiaeresis(48,44,64,56,44,32,2),"alpha26 valid pair at zoom 2");
+Check(!SpriteSpacing.VerifiedDiaeresis(72,72,96,96,66,48,3),"alpha26 inactive width hook");
+Check(!SpriteSpacing.VerifiedDiaeresis(72,66,96,90,66,48,3),"alpha26 inconsistent repeated glyph");
+Check(!SpriteSpacing.VerifiedDiaeresis(72,66,96,84,69,48,3),"alpha26 narrower than reference");
+Check(!SpriteSpacing.VerifiedDiaeresis(72,66,96,84,66,64,3),"alpha26 insufficient interior advance");
+Check(!SpriteSpacing.VerifiedDiaeresis(72,66,100,88,66,48,3),"alpha26 inconsistent pair advance");
+Check(!SpriteSpacing.VerifiedDiaeresis(72,66,96,84,66,48,float.NaN),"alpha26 invalid zoom");
+Check(SpriteSpacing.SafePortraitName("Їжак",999999,-1,999999,false,99999),"alpha26 uppercase Ї portrait");
+Check(SpriteSpacing.SafePortraitName("Мар'їна",999999,-1,999999,false,99999),"alpha26 lowercase ї portrait");
+Check(!SpriteSpacing.SafePortraitName("Їжак$h",999999,-1,999999,false,99999),"alpha26 portrait controls rejected");
+Check(SpriteSpacing.HasCompactGlyph("до її спальні") && SpriteSpacing.HasCompactGlyph("Її"),"alpha26 body eligibility");
+
+Console.WriteLine("All alpha.26 typography regression tests passed.");
+
+// alpha.27: global locale gating and asymmetric terminal measurement.
+Check(SpriteSpacing.GlyphOffset('І',0,GlyphMask.UpperI)==-1,"alpha27 uppercase І");
+Check(SpriteSpacing.GlyphOffset('І',0,GlyphMask.I)==0,"alpha27 uppercase independent");
+Check(SpriteSpacing.GlobalMask(true,true,true,GlyphMask.All)==GlyphMask.All,"alpha27 global Ukrainian scope");
+Check(SpriteSpacing.GlobalMask(true,false,true,GlyphMask.All)==GlyphMask.None,"alpha27 non-Ukrainian unchanged");
+Check(SpriteSpacing.GlobalMask(false,true,true,GlyphMask.All)==GlyphMask.None,"alpha27 disabled unchanged");
+Check(SpriteSpacing.GlobalMask(true,true,false,GlyphMask.All)==GlyphMask.None,"alpha27 missing hook unchanged");
+Check(SpriteSpacing.GlobalMask(true,true,true,GlyphMask.Yi)==GlyphMask.Yi,"alpha27 partial verification preserved");
+Check(SpriteSpacing.VerifiedEdges(6,3,9,6,3),"alpha27 native edge accounting zoom 3");
+Check(SpriteSpacing.VerifiedEdges(4,2,6,4,2),"alpha27 native edge accounting zoom 2");
+Check(!SpriteSpacing.VerifiedEdges(3,3,9,6,3),"alpha27 leading insufficient");
+Check(!SpriteSpacing.VerifiedEdges(6,6,9,6,3),"alpha27 trailing incorrect");
+Check(!SpriteSpacing.VerifiedEdges(6,3,6,6,3),"alpha27 repeated insufficient");
+Check(!SpriteSpacing.VerifiedEdges(6,3,9,3,3),"alpha27 punctuation insufficient");
+Check(!SpriteSpacing.VerifiedEdges(6,3,9,6,float.NaN),"alpha27 invalid zoom");
+Check(SpriteSpacing.HasCompactGlyph("Іван"),"alpha27 uppercase detection");
+Console.WriteLine("All alpha.27 typography regression tests passed.");
+
+// alpha.28: contextual left edge punctuation and global interior spaces.
+foreach(string t in new[]{"Ти отримуєш","15 насінин","тобі, щоб","Емілі ще","«Це допоможе"})
+{
+    int i=t.IndexOf(' ');
+    Check(SpriteSpacing.ContextOffset(t,i,0,true,true,GlyphMask.All)==-2,"alpha28 left interior "+t);
+    Check(SpriteSpacing.ContextOffset(t,i,0,false,true,GlyphMask.All)==-2,"alpha28 right interior "+t);
+}
+foreach(string t in new[]{" аа","аа ","а  а","а ^а","а^ а","а $h","а %item","а\t а"," "})
+{
+    for(int i=0;i<t.Length;i++) if(t[i]==' ')
+        Check(SpriteSpacing.ContextOffset(t,i,0,true,true,GlyphMask.All)==0,"alpha28 preserved padding "+t);
+}
+foreach(char c in new[]{'і','І','ї','Ї'})
+foreach(char punct in new[]{',','.'})
+{
+    string t="а"+c+punct+"а";
+    Check(SpriteSpacing.ContextOffset(t,2,-2,true,false,GlyphMask.All)==-3,"alpha28 left pair "+t);
+    Check(SpriteSpacing.ContextOffset(t,2,-2,false,false,GlyphMask.All)==-2,"alpha28 right pair untouched "+t);
+    Check(SpriteSpacing.ContextOffset(t,2,-2,true,false,GlyphMask.None)==-2,"alpha28 disabled pair "+t);
+    Check(SpriteSpacing.ContextOffset(t,2,-1,true,false,GlyphMask.All)==-1,"alpha28 alternate native unchanged "+t);
+}
+Check(SpriteSpacing.ContextOffset("ба,а",2,-2,true,true,GlyphMask.All)==-2,"alpha28 ordinary comma untouched");
+Check(SpriteSpacing.ContextOffset("і ,",2,-2,true,true,GlyphMask.All)==-2,"alpha28 literal space not a pair");
+Check(SpriteSpacing.ContextOffset("і:а",1,0,true,true,GlyphMask.All)==0,"alpha28 colon unchanged until verified");
+Check(SpriteSpacing.ContextOffset("і!а",1,-1,true,true,GlyphMask.All)==-1,"alpha28 exclamation native");
+Check(SpriteSpacing.ContextOffset("а а",1,-1,true,true,GlyphMask.All)==-1,"alpha28 alternate space offset unchanged");
+Check(SpriteSpacing.ContextOffset("а а",1,0,true,false,GlyphMask.All)==0,"alpha28 spaces disabled");
+Check(SpriteSpacing.VerifiedPair(60,57,3),"alpha28 one edge zoom 3");
+Check(SpriteSpacing.VerifiedPair(40,38,2),"alpha28 one edge zoom 2");
+Check(!SpriteSpacing.VerifiedPair(60,54,3),"alpha28 reject double reduction");
+Check(!SpriteSpacing.VerifiedPair(60,60,3),"alpha28 reject missing hook");
+Check(!SpriteSpacing.VerifiedPair(60,57,float.NaN),"alpha28 invalid zoom");
+Console.WriteLine("All alpha.28 typography regression tests passed.");
+
+// Alpha.29: independent shadow policy. Runtime IL hooks require real-game testing.
+Check(TextShadowPolicy.ShouldSuppress(true,true,"uk"),"alpha29 Ukrainian shadow suppression");
+Check(TextShadowPolicy.ShouldSuppress(true,true,"UK"),"alpha29 case insensitive locale");
+Check(!TextShadowPolicy.ShouldSuppress(false,true,"uk"),"alpha29 master disabled");
+Check(!TextShadowPolicy.ShouldSuppress(true,false,"uk"),"alpha29 shadows restored");
+Check(!TextShadowPolicy.ShouldSuppress(true,true,"en"),"alpha29 English untouched");
+Check(!TextShadowPolicy.ShouldSuppress(true,true,"ru"),"alpha29 Russian untouched");
+Check(!TextShadowPolicy.ShouldSuppress(true,true,null),"alpha29 uninitialized locale untouched");
+Check(!TextShadowPolicy.ShouldSuppress(true,true,""),"alpha29 empty locale untouched");
+Console.WriteLine("All alpha.29 source policy tests passed.");

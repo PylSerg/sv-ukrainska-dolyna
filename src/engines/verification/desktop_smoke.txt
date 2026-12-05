@@ -1,0 +1,6 @@
+Game: Stardew Valley, Version=1.6.15.24356, Culture=neutral, PublicKeyToken=null
+API: StardewModdingAPI, Version=4.5.2.0, Culture=neutral, PublicKeyToken=null
+Harmony: 0Harmony, Version=2.2.2.0, Culture=neutral, PublicKeyToken=null
+Graphics: MonoGame.Framework, Version=3.8.0.1641, Culture=neutral, PublicKeyToken=null
+PASS: loaded and constructed UkrainianValley.Hyphenation
+PASS: loaded and constructed UkrainianValley.Hyphenation.Desktop

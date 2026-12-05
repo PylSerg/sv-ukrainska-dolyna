@@ -7,5 +7,8 @@
   "AllowConsecutiveHyphens": true,
   "UiEnabled": true,
   "CompactSpriteSpacing": true,
-  "AutomaticAndroidDiagnostics": false
+  "CompactUkrainianGlyphs": true,
+  "AutomaticAndroidDiagnostics": false,
+  "CompactPunctuationPairs": true,
+  "DisableTextShadows": true
 }

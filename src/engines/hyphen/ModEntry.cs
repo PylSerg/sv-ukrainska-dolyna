@@ -10,7 +10,7 @@ using StardewValley.Menus;
 
 namespace UkrainianValley.Hyphenation;
 
-public sealed class ModEntry
+public sealed partial class ModEntry
 {
     private static ModEntry? Instance;
     private Settings Config = new();
@@ -19,6 +19,11 @@ public sealed class ModEntry
     private float spacingProbeZoom = float.NaN;
     private string spacingDiagnostic = "Sprite spacing not measured yet.";
     [ThreadStatic] private static bool compactSpriteScope;
+    [ThreadStatic] private static bool probingGlyphs;
+    [ThreadStatic] private static GlyphMask probeGlyphMask;
+    private GlyphMask glyphSpacingVerified;
+    private float glyphProbeZoom = float.NaN;
+    private string glyphDiagnostic = "Ukrainian glyph spacing not measured yet.";
     private int uiHooks, uiSkipped, uiApplied;
     private string lastUiDiagnostic = "No eligible UI text measured yet.";
     [ThreadStatic] private static string? parseScope;
@@ -153,8 +158,8 @@ public sealed class ModEntry
     private const int CacheLimit = 512;
     private const int SpriteCacheLimit = 384;
     private readonly Dictionary<(string Text, SpriteFont Font, int Width, float Scale, bool MobileItem), string?> parseCache = new();
-    private readonly Dictionary<(string Text, int Width, int Height, float Zoom, bool Compact), (Layout? Layout, string Diagnostic)> spriteCache = new();
-    private readonly Dictionary<(string Text, int Width, int Height, float Zoom, int Page, int Count, bool Mail, bool Compact), (string? Text, string Diagnostic)> letterCache = new();
+    private readonly Dictionary<(string Text, int Width, int Height, float Zoom, bool Compact, GlyphMask Glyphs, GlyphMask Punctuation), (Layout? Layout, string Diagnostic)> spriteCache = new();
+    private readonly Dictionary<(string Text, int Width, int Height, float Zoom, int Page, int Count, bool Mail, bool Compact, GlyphMask Glyphs, GlyphMask Punctuation), (string? Text, string Diagnostic)> letterCache = new();
     private const int LetterCacheLimit = 128;
     private sealed record Layout(string Text, int[] Reveal);
     [ThreadStatic] private static DialogueBox? drawingDialogue;
@@ -169,7 +174,7 @@ public sealed class ModEntry
         Instance = this;
         Config = helper.ReadConfig<Settings>();
         Config.MinimumFragmentLength = Math.Clamp(Config.MinimumFragmentLength, 2, 3);
-        helper.ConsoleCommands.Add("uv_hyphen", "status | on | off | dialogue-on | dialogue-off | letter-on | letter-off | ui-on | ui-off | spacing-on | spacing-off | prepositions-on | prepositions-off | fragments-2 | fragments-3 | consecutive-on | consecutive-off | diagnostics-on | diagnostics-off | clear | inspect", Command);
+        helper.ConsoleCommands.Add("uv_hyphen", "status | on | off | dialogue-on | dialogue-off | letter-on | letter-off | ui-on | ui-off | spacing-on | spacing-off | glyphs-on | glyphs-off | punctuation-on | punctuation-off | shadows-on | shadows-off | prepositions-on | prepositions-off | fragments-2 | fragments-3 | consecutive-on | consecutive-off | diagnostics-on | diagnostics-off | clear | inspect", Command);
         helper.ConsoleCommands.Add("uvhi", "Alias for uv_hyphen inspect", (_, _) => Command("uv_hyphen", new[] { "inspect" }));
         helper.Events.GameLoop.ReturnedToTitle += (_, _) => ClearCaches();
         helper.Events.Display.Rendering += (_, _) => { currentFrame = new InspectionFrame(); inFrame = true; };
@@ -267,15 +272,15 @@ public sealed class ModEntry
         catch (Exception e) { Monitor.Log("SpriteText dialogue hook skipped: " + e.Message, LogLevel.Warn); }
         // The sprite-sheet renderer applies each internal character offset twice
         // (current/neighbor) in both the width calculator and the draw loop.
-        // Never change a global font asset; activate the offset only during an exact body draw.
+        // Ukrainian glyph offsets are global; pair/space metrics use indexed call sites.
         try
         {
-            if (!spriteInstalled) throw new InvalidOperationException("SpriteText body hook unavailable.");
             MethodInfo? offset = AccessTools.Method(typeof(SpriteText), "getWidthOffsetForChar", new[] { typeof(char) });
             if (offset is null || !offset.IsStatic || offset.ReturnType != typeof(int))
                 throw new MissingMethodException("Expected sprite-sheet character offset signature not found.");
             harmony.Patch(offset, postfix: new HarmonyMethod(typeof(ModEntry), nameof(AfterWidthOffset)));
             spacingInstalled = true;
+            InstallIndexedSpacing(harmony, offset);
         }
         catch (Exception e) { Monitor.Log("Compact sprite spacing hook skipped: " + e.Message, LogLevel.Warn); }
         // The desktop game's LetterViewerMenu.draw passes mailMessage[page] directly
@@ -297,6 +302,7 @@ public sealed class ModEntry
             letterInstalled = true;
         }
         catch (Exception e) { Monitor.Log("Letter hook skipped: " + e.Message, LogLevel.Warn); }
+        try { InstallTextShadows(harmony); } catch (Exception e) { Monitor.Log("[UV29] Text shadow initialization incomplete: " + e.Message, LogLevel.Warn); }
         Monitor.Log($"Experimental wrapping; enabled={Config.Enabled}; dictionary={Hyphenator.DictionarySize}; dialogue hook={spriteInstalled}; dialogue enabled={Config.DialogueEnabled}; letter hook={letterInstalled}; letter enabled={Config.LetterEnabled}; bind prepositions={Config.KeepPrepositionsTogether}; min fragment={Config.MinimumFragmentLength}; consecutive hyphens={Config.AllowConsecutiveHyphens}; UI enabled={Config.UiEnabled}; UI hooks={uiHooks}; UI skipped={uiSkipped}; spacing hook={spacingInstalled}; compact spacing={Config.CompactSpriteSpacing}.", LogLevel.Info);
     }
 
@@ -460,9 +466,13 @@ public sealed class ModEntry
         lastLetterDiagnostic = "No eligible letter page measured yet.";
         lastDialogueCacheHit = lastLetterCacheHit = false;
         lastUiDiagnostic = "No eligible UI text measured yet.";
+        ResetIndexedSpacing();
         spacingProbeZoom = float.NaN;
         spacingVerified = false;
         spacingDiagnostic = "Sprite spacing not measured yet.";
+        glyphProbeZoom = float.NaN;
+        glyphSpacingVerified = GlyphMask.None;
+        glyphDiagnostic = "Ukrainian glyph spacing not measured yet.";
     }
     private void Command(string command, string[] args)
     {
@@ -478,6 +488,12 @@ public sealed class ModEntry
             case "ui-off": Config.UiEnabled = false; break;
             case "spacing-on": Config.CompactSpriteSpacing = true; break;
             case "spacing-off": Config.CompactSpriteSpacing = false; break;
+            case "glyphs-on": Config.CompactUkrainianGlyphs = true; break;
+            case "glyphs-off": Config.CompactUkrainianGlyphs = false; break;
+            case "punctuation-on": Config.CompactPunctuationPairs = true; break;
+            case "punctuation-off": Config.CompactPunctuationPairs = false; break;
+            case "shadows-on": Config.DisableTextShadows = false; break;
+            case "shadows-off": Config.DisableTextShadows = true; break;
             case "prepositions-on": Config.KeepPrepositionsTogether = true; break;
             case "prepositions-off": Config.KeepPrepositionsTogether = false; break;
             case "fragments-2": Config.MinimumFragmentLength = 2; break;
@@ -493,7 +509,10 @@ public sealed class ModEntry
                 Monitor.Log(activeReport, LogLevel.Info);
                 string historyReport = "Last eligible UI measurement (historical, may be from a previous screen):\n" + lastUiDiagnostic + "\nRecent catalogue calls (historical):\n" + catalogueTrace.Report() + "\nRecent item tooltip/parse calls (historical):\n" + itemTrace.Report();
                 Monitor.Log(historyReport, LogLevel.Info);
-                string spacingReport = $"Compact sprite spacing: enabled={Config.CompactSpriteSpacing}; hook={spacingInstalled}. {spacingDiagnostic}";
+                GlyphMask activeGlyphs = GlobalGlyphs();
+                string spacingReport = $"Compact sprite spacing: enabled={Config.CompactSpriteSpacing}; hook={spacingInstalled}. {spacingDiagnostic}\nCompact Ukrainian glyphs: enabled={Config.CompactUkrainianGlyphs}. {glyphDiagnostic}";
+                spacingReport += $"\nGlobal SpriteText glyphs: mask={activeGlyphs}; indexed spacing: {IndexedReport()}.";
+                spacingReport += $"\nText shadows: {TextShadowReport()}.";
                 Monitor.Log(spacingReport, LogLevel.Info);
                 try
                 {
@@ -503,10 +522,10 @@ public sealed class ModEntry
                 }
                 catch (Exception e) { Monitor.Log("Could not write diagnostics: " + e.Message, LogLevel.Warn); }
                 return;
-            default: Monitor.Log("Usage: uv_hyphen status | on | off | dialogue-on | dialogue-off | letter-on | letter-off | ui-on | ui-off | spacing-on | spacing-off | prepositions-on | prepositions-off | fragments-2 | fragments-3 | consecutive-on | consecutive-off | diagnostics-on | diagnostics-off | clear | inspect", LogLevel.Info); return;
+            default: Monitor.Log("Usage: uv_hyphen status | on | off | dialogue-on | dialogue-off | letter-on | letter-off | ui-on | ui-off | spacing-on | spacing-off | glyphs-on | glyphs-off | punctuation-on | punctuation-off | shadows-on | shadows-off | prepositions-on | prepositions-off | fragments-2 | fragments-3 | consecutive-on | consecutive-off | diagnostics-on | diagnostics-off | clear | inspect", LogLevel.Info); return;
         }
-        if (args.Length == 1 && args[0].ToLowerInvariant() is "on" or "off" or "dialogue-on" or "dialogue-off" or "letter-on" or "letter-off" or "ui-on" or "ui-off" or "spacing-on" or "spacing-off" or "prepositions-on" or "prepositions-off" or "fragments-2" or "fragments-3" or "consecutive-on" or "consecutive-off" or "diagnostics-on" or "diagnostics-off") { ClearCaches(); Helper.WriteConfig(Config); }
-        Monitor.Log($"enabled={Config.Enabled}; locale={Helper.GameContent.CurrentLocale}; changed calls={applied}; dialogue draws={spriteApplied}; dialogue hook={spriteInstalled}; dialogue enabled={Config.DialogueEnabled}; cache hits={cacheHits}; letter draws={letterApplied}; letter hook={letterInstalled}; letter enabled={Config.LetterEnabled}; bind prepositions={Config.KeepPrepositionsTogether}; min fragment={Config.MinimumFragmentLength}; consecutive hyphens={Config.AllowConsecutiveHyphens}; cache entries={parseCache.Count + spriteCache.Count + letterCache.Count}; UI enabled={Config.UiEnabled}; UI hooks={uiHooks}; UI applied={uiApplied}; compact spacing={Config.CompactSpriteSpacing}; spacing hook={spacingInstalled}; automatic Android diagnostics={Config.AutomaticAndroidDiagnostics}; reopen menu.", LogLevel.Info);
+        if (args.Length == 1 && args[0].ToLowerInvariant() is "on" or "off" or "dialogue-on" or "dialogue-off" or "letter-on" or "letter-off" or "ui-on" or "ui-off" or "spacing-on" or "spacing-off" or "glyphs-on" or "glyphs-off" or "punctuation-on" or "punctuation-off" or "shadows-on" or "shadows-off" or "prepositions-on" or "prepositions-off" or "fragments-2" or "fragments-3" or "consecutive-on" or "consecutive-off" or "diagnostics-on" or "diagnostics-off") { ClearCaches(); Helper.WriteConfig(Config); }
+        Monitor.Log($"enabled={Config.Enabled}; locale={Helper.GameContent.CurrentLocale}; changed calls={applied}; dialogue draws={spriteApplied}; dialogue hook={spriteInstalled}; dialogue enabled={Config.DialogueEnabled}; cache hits={cacheHits}; letter draws={letterApplied}; letter hook={letterInstalled}; letter enabled={Config.LetterEnabled}; bind prepositions={Config.KeepPrepositionsTogether}; min fragment={Config.MinimumFragmentLength}; consecutive hyphens={Config.AllowConsecutiveHyphens}; cache entries={parseCache.Count + spriteCache.Count + letterCache.Count}; UI enabled={Config.UiEnabled}; UI hooks={uiHooks}; UI applied={uiApplied}; compact spacing={Config.CompactSpriteSpacing}; compact glyphs={Config.CompactUkrainianGlyphs}; spacing hook={spacingInstalled}; automatic Android diagnostics={Config.AutomaticAndroidDiagnostics}; text shadows: {TextShadowReport()}; reopen menu.", LogLevel.Info);
     }
     private void Failure(Exception e)
     {
@@ -688,7 +707,7 @@ public sealed class ModEntry
             !LetterGeometry(box, x, y, width) ||
             isMailField?.GetValue(box) is not bool mail || !UiContext.CanPage(Active, Excluded(), mail, Config.UiEnabled, true) || mailPagesField?.GetValue(box) is not List<string> pages ||
             mailPageField?.GetValue(box) is not int page || page < 0 || page >= pages.Count || pages[page] != text) return;
-        var key = (text, width, height, SpriteText.FontPixelZoom, page, pages.Count, mail, compactSpriteScope);
+        var key = (text, width, height, SpriteText.FontPixelZoom, page, pages.Count, mail, compactSpriteScope || GlobalSpaces(), GlobalGlyphs(), GlobalPunctuation());
         if (!letterCache.TryGetValue(key, out var entry))
         {
             int available = width - 8;
@@ -698,7 +717,7 @@ public sealed class ModEntry
             int newHeight = candidate is null ? 0 : SpriteText.getHeightOfString(candidate, width);
             string? formatted = candidate is not null && newHeight > 0 && originalHeight > 0 && newHeight <= originalHeight ? candidate : null;
             string reason = candidate is null ? "unchanged: no page candidate (see paragraph diagnostics)" : originalHeight <= 0 || newHeight <= 0 ? "unchanged: invalid height" : newHeight > originalHeight ? "unchanged: candidate exceeds original page height" : "accepted";
-            string diagnostic = $"{(mail ? "Letter" : "Note/book")} page={page + 1}/{pages.Count}; width={width}; usable={available}; compact spacing={compactSpriteScope}; old height={originalHeight}; new height={(candidate is null ? "n/a" : newHeight.ToString())}; {reason}.\n" +
+            string diagnostic = $"{(mail ? "Letter" : "Note/book")} page={page + 1}/{pages.Count}; width={width}; usable={available}; compact spacing={compactSpriteScope}; compact glyphs={GlobalGlyphs()}; old height={originalHeight}; new height={(candidate is null ? "n/a" : newHeight.ToString())}; {reason}.\n" +
                 PageInspection.Describe(text, candidate, width, available, Measure, Config.KeepPrepositionsTogether, Config.MinimumFragmentLength, Config.AllowConsecutiveHyphens);
             if (letterCache.Count >= LetterCacheLimit) letterCache.Clear();
             entry = (formatted, diagnostic);
@@ -710,17 +729,32 @@ public sealed class ModEntry
         if (inFrame) currentFrame.Letter = $"Letter cache hit: {lastLetterCacheHit}. {entry.Diagnostic}";
         if (entry.Text is not null) { text = entry.Text; letterApplied++; }
     }
-    // Pure offset policy; the fast exit is important as this is called per glyph.
+    // Global only for verified Ukrainian glyphs; native measurements and draws use the same offset.
+    private static GlyphMask GlobalGlyphs()
+    {
+        if (probingGlyphs) return probeGlyphMask;
+        var mod = Instance;
+        if (mod is null || !mod.spacingInstalled || !mod.Config.CompactUkrainianGlyphs) return GlyphMask.None;
+        try
+        {
+            if (!mod.Active) return GlyphMask.None;
+            return SpriteSpacing.GlobalMask(true, true, true, mod.VerifyGlyphSpacing());
+        }
+        catch (Exception e) { mod.Failure(e); return GlyphMask.None; }
+    }
     public static void AfterWidthOffset(char __0, ref int __result)
     {
-        if (compactSpriteScope && __0 == ' ')
+        if (!(Instance?.indexedSpacingInstalled ?? false) && compactSpriteScope && __0 == ' ')
             __result = SpriteSpacing.Offset(__0, __result, true);
+        else if (SpriteSpacing.MaskFor(__0) != GlyphMask.None && __result == 0)
+            __result = SpriteSpacing.GlyphOffset(__0, __result, GlobalGlyphs());
     }
 
     private bool SpacingBody(string text, int x, int y, int limit, int width, int height, bool junimo, int scroll)
     {
-        if (!spacingInstalled || !Config.CompactSpriteSpacing || !Active || Excluded() ||
-            junimo || scroll != -1 || width <= 16 || width > 4096 || !text.Contains(' ')) return false;
+        if (!spacingInstalled || !Active || Excluded() ||
+            junimo || scroll != -1 || width <= 16 || width > 4096 ||
+            !Config.CompactSpriteSpacing || !text.Contains(' ')) return false;
         if (drawingLetter is LetterViewerMenu letter)
         {
             return letterInstalled && Config.LetterEnabled && limit == 999999 && height == 999999 &&
@@ -766,18 +800,73 @@ public sealed class ModEntry
         finally { compactSpriteScope = false; }
     }
 
+    private GlyphMask VerifyGlyphSpacing()
+    {
+        float zoom = SpriteText.FontPixelZoom;
+        if (!float.IsFinite(zoom) || zoom <= 0) return GlyphMask.None;
+        if (glyphProbeZoom == zoom) return glyphSpacingVerified;
+        glyphProbeZoom = zoom;
+        glyphSpacingVerified = GlyphMask.None;
+        bool previousSpace = compactSpriteScope;
+        bool previousProbe = probingGlyphs;
+        GlyphMask previousMask = probeGlyphMask;
+        try
+        {
+            compactSpriteScope = false;
+            probingGlyphs = true;
+            probeGlyphMask = GlyphMask.None;
+            int Measure(string s) => SpriteText.getWidthOfString(s, 100000);
+            int latin = Measure("аiа"), carrier = Measure("аа");
+            var report = new List<string>();
+            foreach (char c in new[] { 'і', 'ї', 'Ї', 'І' })
+            {
+                probeGlyphMask = GlyphMask.None;
+                string single = "а" + c + "а", pair = "а" + c + c + "а";
+                string leading = c + "а", trailing = "а" + c, repeated = new string(c, 2), punct = c + ".";
+                int native = Measure(single), beforePair = Measure(pair);
+                int l = Measure(leading), t = Measure(trailing), r = Measure(repeated), p = Measure(punct);
+                probeGlyphMask = SpriteSpacing.MaskFor(c);
+                int compact = Measure(single), afterPair = Measure(pair);
+                int dl = l - Measure(leading), dt = t - Measure(trailing),
+                    dr = r - Measure(repeated), dp = p - Measure(punct);
+                bool verified = SpriteSpacing.VerifiedDiaeresis(native, compact, beforePair, afterPair, latin, carrier, zoom)
+                    && SpriteSpacing.VerifiedEdges(dl, dt, dr, dp, zoom);
+                if (verified) glyphSpacingVerified |= SpriteSpacing.MaskFor(c);
+                report.Add($"{single}={native}->{compact}px; {pair}={beforePair}->{afterPair}px; edge deltas {leading}={dl}, {trailing}={dt}, {repeated}={dr}, {punct}={dp}; verified={verified}");
+            }
+            var mixed = new List<string>();
+            foreach (string sample in new[] { "ії", "їі", "і а", "ї а", "і ", "ї ", "ї,", "аї" })
+            {
+                probeGlyphMask = GlyphMask.None;
+                int native = Measure(sample);
+                probeGlyphMask = glyphSpacingVerified;
+                int compact = Measure(sample);
+                mixed.Add($"{sample.Replace(" ", "·")}={native}->{compact}px");
+            }
+            glyphDiagnostic = $"Glyph probe: zoom={zoom}; аiа={latin}px; аа={carrier}px; "
+                + string.Join(" | ", report) + $"; active mask={glyphSpacingVerified}; mixed/space: " + string.Join(", ", mixed) + ".";
+            return glyphSpacingVerified;
+        }
+        catch (Exception e)
+        {
+            glyphSpacingVerified = GlyphMask.None;
+            glyphDiagnostic = "Glyph probe skipped: " + e.Message;
+            return GlyphMask.None;
+        }
+        finally { compactSpriteScope = previousSpace; probeGlyphMask = previousMask; probingGlyphs = previousProbe; }
+    }
+
     public static void BeforeSpriteText(ref string __1, int __2, int __3, ref int __4, int __5, int __6, bool __9, int __10, out bool __state)
     {
         __state = compactSpriteScope;
-        // Nested SpriteText draws must qualify independently.
         compactSpriteScope = false;
         ModEntry? mod = Instance;
         try
         {
-            if (mod is not null && mod.SpacingBody(__1, __2, __3, __4, __5, __6, __9, __10))
+            if (mod is not null && !mod.indexedSpacingInstalled && mod.SpacingBody(__1, __2, __3, __4, __5, __6, __9, __10))
                 compactSpriteScope = mod.VerifySpacing();
         }
-        catch (Exception e) { if (mod is not null) mod.Failure(e); compactSpriteScope = false; }
+        catch (Exception e) { mod?.Failure(e); compactSpriteScope = false; }
         WrapSpriteText(ref __1, __2, __3, ref __4, __5, __6, __9, __10);
     }
 
@@ -818,7 +907,7 @@ public sealed class ModEntry
                 if (mod.inFrame) mod.currentFrame.Dialogue = mod.lastDialogueDiagnostic;
                 return;
             }
-            var key = (__1, __5, __6, SpriteText.FontPixelZoom, compactSpriteScope);
+            var key = (__1, __5, __6, SpriteText.FontPixelZoom, compactSpriteScope || GlobalSpaces(), GlobalGlyphs(), GlobalPunctuation());
             if (!mod.spriteCache.TryGetValue(key, out var entry))
             {
                 Layout? layout = null;
@@ -844,7 +933,7 @@ public sealed class ModEntry
                 string widths = candidate is null ? "none" : string.Join("; ", Array.ConvertAll(candidate.Split('\n'), line => $"[{Measure(line)}] {line}"));
                 string alex = __1.Contains("зміцнів", StringComparison.OrdinalIgnoreCase)
                     ? $"; Alex prefix + split width={Measure("Гей, ти, мабуть, добряче зміц-")}" : "";
-                string diagnostic = $"Last measured eligible dialogue: width={__5}; usable={available}; zoom={SpriteText.FontPixelZoom}; compact spacing={compactSpriteScope}; original height={oldHeight}{alex}; {reason}. Text: {__1}. Candidate: {widths}\nWhole-word baseline (local fit only): {Hyphenator.DescribeOverflow(__1, available, Measure, mod.Config.MinimumFragmentLength)}";
+                string diagnostic = $"Last measured eligible dialogue: width={__5}; usable={available}; zoom={SpriteText.FontPixelZoom}; compact spacing={compactSpriteScope}; compact glyphs={GlobalGlyphs()}; original height={oldHeight}{alex}; {reason}. Text: {__1}. Candidate: {widths}\nWhole-word baseline (local fit only): {Hyphenator.DescribeOverflow(__1, available, Measure, mod.Config.MinimumFragmentLength)}";
                 if (mod.spriteCache.Count >= SpriteCacheLimit) mod.spriteCache.Clear();
                 entry = (layout, diagnostic);
                 mod.spriteCache[key] = entry;
@@ -870,6 +959,9 @@ public sealed class Settings
     public bool LetterEnabled { get; set; } = true;
     public bool UiEnabled { get; set; } = true;
     public bool CompactSpriteSpacing { get; set; } = true;
+    public bool CompactUkrainianGlyphs { get; set; } = true;
+    public bool CompactPunctuationPairs { get; set; } = true;
+    public bool DisableTextShadows { get; set; } = true;
     public bool KeepPrepositionsTogether { get; set; } = false;
     public int MinimumFragmentLength { get; set; } = 2;
     public bool AllowConsecutiveHyphens { get; set; } = true;

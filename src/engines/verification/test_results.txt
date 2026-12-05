@@ -1,0 +1,368 @@
+PASS: discretionary break
+PASS: wide line unchanged
+PASS: dialogue marker
+PASS: explicit line break
+PASS: unknown word untouched
+PASS: punctuation retained
+PASS: tiny width fallback
+PASS: original line breaks allowed
+PASS: modified vanilla result rejected
+PASS: dictionary initialized
+PASS: reveal map total length
+PASS: map ordinary newline
+PASS: reject changed text
+PASS: reject unmatched inserted character
+Alex (synthetic width 30): Гей, ти, мабуть, добряче зміц- | нів, працюючи цілими днями на | фермі.
+PASS: Alex regression
+PASS: Alex width bound
+PASS: Alex reveal map
+PASS: short word not split
+PASS: short pronoun not split
+PASS: five-letter word not split
+PASS: 31-width sweep: bounds, reveal, no consecutive hyphens
+PASS: invalid measurement fallback
+Linus (synthetic width 28): Про деякі речі краще промов- | чати...
+PASS: Linus final word split
+Maru (synthetic width 29): Мені скоро на роботу. Побачи- | мося ввечері. Думатиму про | тебе!
+PASS: Maru fuller first line
+PASS: Maru short word intact
+PASS: bind preposition without discretionary hyphen
+PASS: bind one-letter preposition
+PASS: letter paragraph preservation
+PASS: letter command fallback
+PASS: letter no-op
+PASS: default permits native preposition break
+PASS: default permits native one-letter preposition break
+PASS: Maru default permits про at line end
+PASS: Maru optional binding
+PASS: mail default permits preposition break
+PASS: mail optional binding
+PASS: two-letter fragments: те-бе
+PASS: two-letter fragments: ме-не
+PASS: five-letter word: свя-то
+PASS: Penny width and reveal 15
+PASS: Penny width and reveal 16
+PASS: Penny width and reveal 17
+PASS: Penny width and reveal 18
+PASS: Penny width and reveal 19
+PASS: Penny width and reveal 20
+PASS: Penny width and reveal 21
+PASS: Penny width and reveal 22
+PASS: Penny width and reveal 23
+PASS: Penny width and reveal 24
+PASS: Penny width and reveal 27
+PASS: Penny width and reveal 28
+PASS: Penny width and reveal 29
+PASS: Penny width and reveal 30
+PASS: Penny width and reveal 35
+PASS: Penny width and reveal 39
+PASS: Penny width and reveal 40
+PASS: Penny width and reveal 41
+PASS: Penny width and reveal 42
+PASS: Penny width and reveal 43
+PASS: Penny width and reveal 44
+PASS: Penny width and reveal 45
+PASS: consecutive hyphens enabled by default
+Penny (synthetic width 15): Щороку ми влаш- | товуємо це свя- | то, щоб губер- | натор скуштував | усе, чим багата | наша долина.
+PASS: consecutive hyphens optional off
+PASS: mail two-letter fragments
+PASS: minimum three optional
+Kent (synthetic width 28): Я на ногах із четвертої ран- | ку... Іноді замислююся, чи | зможу знову жити за звичним | розпорядком.
+PASS: Kent: ран-ку regression
+PASS: Kent bounds and reveal
+Kent diagnostic: [23] Я на ногах із четвертої + ранку... [32]: ран-ку [28: local fit] | [26] ранку... Іноді замислююся, + чи [29]: no dictionary points | [22] чи зможу знову жити за + звичним [30]: звич-ним [28: local fit]
+PASS: diagnostics list locally fitting cut
+PASS: diagnostics report width rejection
+PASS: diagnostics report fragment limit
+PASS: diagnostics report unknown word
+PASS: Demetrius paired stage direction eligible
+PASS: Demetrius eligibility diagnostic
+PASS: Demetrius width, remark and reveal 26
+Demetrius (synthetic width 26): Я вже втомився, люба. Ско- | ро підемо до столу з час- | туванням? *захекано*
+PASS: Demetrius width, remark and reveal 27
+Demetrius (synthetic width 27): Я вже втомився, люба. Скоро | підемо до столу з частуван- | ням? *захекано*
+PASS: Demetrius width, remark and reveal 28
+Demetrius (synthetic width 28): Я вже втомився, люба. Скоро | підемо до столу з частуван- | ням? *захекано*
+PASS: Demetrius width, remark and reveal 29
+Demetrius (synthetic width 29): Я вже втомився, люба. Скоро | підемо до столу з частуван- | ням? *захекано*
+PASS: Demetrius width, remark and reveal 31
+Demetrius (synthetic width 31): Я вже втомився, люба. Скоро пі- | демо до столу з частуванням? | *захекано*
+PASS: Demetrius width, remark and reveal 32
+Demetrius (synthetic width 32): Я вже втомився, люба. Скоро пі- | демо до столу з частуванням? | *захекано*
+PASS: Demetrius width, remark and reveal 33
+Demetrius (synthetic width 33): Я вже втомився, люба. Скоро піде- | мо до столу з частуванням? | *захекано*
+PASS: Demetrius full dialogue can be wrapped
+PASS: Demetrius: часту-ванням possible at controlled width
+PASS: reject marker: Текст *захекано
+PASS: reject marker: Текст захекано*
+PASS: reject marker: Текст **захекано**
+PASS: reject marker: Текст *два слова*
+PASS: reject marker: Текст *захекано* $h
+PASS: reject marker: Текст *захекано* #$b#
+PASS: reject marker: Текст *захекано* ^ далі
+PASS: reject marker: Текст *захекано* %item
+PASS: legacy item scope remains enabled
+PASS: quest description scope
+PASS: unscoped parseText rejected
+PASS: shop blocks nested item scope
+PASS: selection blocks nested UI scope
+PASS: locale/disabled guard
+PASS: expanded UI toggle
+PASS: legacy portrait dialogue
+PASS: nonportrait cutscene dialogue
+PASS: question prompt only
+PASS: response geometry rejected even with identical text
+PASS: response text rejected
+PASS: excluded dialogue context
+PASS: nonportrait disabled by UI toggle
+PASS: legacy mail page
+PASS: note and book page
+PASS: note expansion disabled
+PASS: nonbody text excluded
+PASS: blocked page
+PASS: excluded menu: ShopMenu
+PASS: excluded menu: PurchaseAnimalsMenu
+PASS: excluded menu: ChooseFromListMenu
+PASS: excluded menu: ChooseFromIconsMenu
+PASS: excluded menu: ConfirmationDialog
+PASS: excluded menu: CharacterCustomization
+PASS: excluded menu: OptionsPage
+PASS: excluded menu: OptionsElement
+PASS: excluded menu: OptionsButton
+PASS: excluded menu: OptionsInputListener
+PASS: excluded menu: DigitEntryMenu
+PASS: quest log is not excluded
+PASS: collection paragraphs and blank line retained
+PASS: collection width and line budget
+PASS: collection CRLF separators
+PASS: collection reject game marker
+PASS: collection reject changed native text
+PASS: collection wide text unchanged
+PASS: collection native paragraph mismatch rejected
+PASS: collection fragment setting respected
+PASS: secret note 7 paragraph integrity at 32
+PASS: secret note 7 paragraph integrity at 36
+PASS: secret note 7 paragraph integrity at 40
+PASS: secret note 7 paragraph integrity at 44
+PASS: secret note 7 paragraph integrity at 48
+Note 7 synthetic preview: Це сторінка якогось щоденника... |  | ...У містечку лише кілька «старших» холостяків, | і жоден не ідеальний! Гарві був би відданим і | вірним чоловіком, але він дуже тривожний і слаб- | кий. Любить каву й мариновані овочі. |  | В Елліотта гарне підборіддя, але він трохи ма- | нірний і мелодраматичний. Любить крабові котлети | й гранат. |  | Шейн неохайний і уникає спілкування. Але, гадаю, | за грубістю він ховає від світу свою вразли- | вість. Любить пиво, піцу й перцеві бомбочки.
+PASS: secret note 7 paragraph integrity at 52
+PASS: secret note 7 paragraph integrity at 56
+PASS: secret note 7 can be wrapped
+PASS: compact internal space offset
+PASS: native space outside body scope
+PASS: Cyrillic glyph unchanged
+PASS: existing glyph offset unchanged
+PASS: existing nonzero space offset left alone
+PASS: spacing probe zoom 3
+PASS: spacing probe zoom 2
+PASS: spacing probe rejects unchanged metric
+PASS: spacing probe rejects alternate font
+PASS: spacing probe rejects invalid zoom
+PASS: alpha23 compact lowercase і
+PASS: alpha23 disabled glyph correction
+PASS: alpha23 preserves native nonzero offset
+PASS: alpha23 preserves native positive offset
+PASS: alpha23 other glyphs untouched
+PASS: alpha23 measured correction at zoom 3
+PASS: alpha23 measured correction at zoom 2
+PASS: alpha23 reject inactive hook
+PASS: alpha23 reject no native excess
+PASS: alpha23 reject narrower than Latin reference
+PASS: alpha23 reject invalid zoom
+PASS: alpha23 reject zero zoom
+PASS: spacing page with paragraph and signature
+PASS: spacing page rejects item marker
+PASS: spacing page rejects dialogue marker
+PASS: spacing page rejects unsupported newline
+PASS: inspect prioritizes letter in same frame
+PASS: inspect rejects stale menu
+PASS: inspect does not reuse prior frame
+PASS: inspect prioritizes dialogue
+PASS: inspect UI only when observed
+PASS: page report includes original and overflow points
+PASS: page report includes measured candidate lines
+PASS: page report preserves indented signature
+PASS: page report identifies marker rejection
+PASS: page report distinguishes no overflow
+PASS: news trailing space eligible
+PASS: news whitespace and width 36
+PASS: news whitespace and width 37
+PASS: news whitespace and width 38
+PASS: news whitespace and width 40
+PASS: news whitespace and width 44
+PASS: news whitespace and width 45
+PASS: news whitespace and width 46
+PASS: news whitespace and width 47
+PASS: news whitespace and width 48
+PASS: news whitespace and width 49
+PASS: news whitespace and width 50
+PASS: news whitespace and width 51
+PASS: news whitespace and width 52
+PASS: news whitespace and width 53
+PASS: news whitespace and width 54
+PASS: news whitespace and width 55
+PASS: news whitespace and width 56
+PASS: news whitespace and width 57
+PASS: news whitespace and width 58
+PASS: news представлена can split
+PASS: news page signature and trailing space retained
+PASS: leading repeated trailing spaces preserved
+PASS: whitespace does not bypass markers
+PASS: space-only paragraph and signature preserved
+PASS: collection whitespace and empty paragraph preserved
+PASS: mobile item scale below one
+PASS: mobile item scale above one
+PASS: invalid scale rejected
+PASS: mobile item equal-height discretionary wrapping rejected
+PASS: mobile item genuine line saving accepted
+PASS: mobile item taller candidate rejected
+PASS: non-item equal-height policy retained
+PASS: native single line accepted
+PASS: native extra wrapping rejected
+PASS: native changed text rejected
+PASS: board blank line and atomic signature preserved
+PASS: board overwide signature fails closed
+PASS: board unsigned paragraph remains native
+PASS: standard catalogue exact id
+PASS: furniture catalogue exact id
+PASS: unrelated items excluded
+PASS: persistent trace is bounded and deduplicated
+PASS: persistent trace explicit clear
+PASS: universal item scope uses strict line saving
+PASS: non-item scopes unchanged
+PASS: desktop weapon equal-height candidate rejected
+PASS: desktop weapon true line saving allowed
+PASS: automatic diagnostics first observation
+PASS: automatic diagnostics suppress duplicate
+PASS: automatic diagnostics bounded per session
+PASS: universal: observed Android 488 outer width reserves 48px
+PASS: never reduce native description width
+PASS: preserve larger native width
+PASS: invalid stat metric fails closed
+PASS: empty metric fails closed
+PASS: experimental width capped
+PASS: desktop equivalent six-label geometry reserves padding
+PASS: infinite width fails closed
+PASS: invalid native width fails closed
+PASS: portrait Emily allowed
+PASS: portrait Leah allowed
+PASS: portrait without і unchanged
+PASS: portrait marker rejected
+PASS: portrait line break rejected
+PASS: portrait reveal mode rejected
+PASS: portrait bounded width rejected
+PASS: portrait bounded height rejected
+PASS: portrait Junimo rejected
+PASS: portrait bounded centering rejected
+PASS: alpha26 lowercase ї
+PASS: alpha26 uppercase Ї
+PASS: alpha26 failed ї does not affect і
+PASS: alpha26 independent uppercase verification
+PASS: alpha26 isolated probe does not change і
+PASS: alpha26 preserve nonzero native
+PASS: alpha26 preserve positive native
+PASS: alpha26 unrelated glyphs unchanged
+PASS: alpha26 disabled policy
+PASS: alpha26 valid pair at zoom 3
+PASS: alpha26 valid pair at zoom 2
+PASS: alpha26 inactive width hook
+PASS: alpha26 inconsistent repeated glyph
+PASS: alpha26 narrower than reference
+PASS: alpha26 insufficient interior advance
+PASS: alpha26 inconsistent pair advance
+PASS: alpha26 invalid zoom
+PASS: alpha26 uppercase Ї portrait
+PASS: alpha26 lowercase ї portrait
+PASS: alpha26 portrait controls rejected
+PASS: alpha26 body eligibility
+All alpha.26 typography regression tests passed.
+PASS: alpha27 uppercase І
+PASS: alpha27 uppercase independent
+PASS: alpha27 global Ukrainian scope
+PASS: alpha27 non-Ukrainian unchanged
+PASS: alpha27 disabled unchanged
+PASS: alpha27 missing hook unchanged
+PASS: alpha27 partial verification preserved
+PASS: alpha27 native edge accounting zoom 3
+PASS: alpha27 native edge accounting zoom 2
+PASS: alpha27 leading insufficient
+PASS: alpha27 trailing incorrect
+PASS: alpha27 repeated insufficient
+PASS: alpha27 punctuation insufficient
+PASS: alpha27 invalid zoom
+PASS: alpha27 uppercase detection
+All alpha.27 typography regression tests passed.
+PASS: alpha28 left interior Ти отримуєш
+PASS: alpha28 right interior Ти отримуєш
+PASS: alpha28 left interior 15 насінин
+PASS: alpha28 right interior 15 насінин
+PASS: alpha28 left interior тобі, щоб
+PASS: alpha28 right interior тобі, щоб
+PASS: alpha28 left interior Емілі ще
+PASS: alpha28 right interior Емілі ще
+PASS: alpha28 left interior «Це допоможе
+PASS: alpha28 right interior «Це допоможе
+PASS: alpha28 preserved padding  аа
+PASS: alpha28 preserved padding аа 
+PASS: alpha28 preserved padding а  а
+PASS: alpha28 preserved padding а  а
+PASS: alpha28 preserved padding а ^а
+PASS: alpha28 preserved padding а^ а
+PASS: alpha28 preserved padding а $h
+PASS: alpha28 preserved padding а %item
+PASS: alpha28 preserved padding а	 а
+PASS: alpha28 preserved padding  
+PASS: alpha28 left pair аі,а
+PASS: alpha28 right pair untouched аі,а
+PASS: alpha28 disabled pair аі,а
+PASS: alpha28 alternate native unchanged аі,а
+PASS: alpha28 left pair аі.а
+PASS: alpha28 right pair untouched аі.а
+PASS: alpha28 disabled pair аі.а
+PASS: alpha28 alternate native unchanged аі.а
+PASS: alpha28 left pair аІ,а
+PASS: alpha28 right pair untouched аІ,а
+PASS: alpha28 disabled pair аІ,а
+PASS: alpha28 alternate native unchanged аІ,а
+PASS: alpha28 left pair аІ.а
+PASS: alpha28 right pair untouched аІ.а
+PASS: alpha28 disabled pair аІ.а
+PASS: alpha28 alternate native unchanged аІ.а
+PASS: alpha28 left pair аї,а
+PASS: alpha28 right pair untouched аї,а
+PASS: alpha28 disabled pair аї,а
+PASS: alpha28 alternate native unchanged аї,а
+PASS: alpha28 left pair аї.а
+PASS: alpha28 right pair untouched аї.а
+PASS: alpha28 disabled pair аї.а
+PASS: alpha28 alternate native unchanged аї.а
+PASS: alpha28 left pair аЇ,а
+PASS: alpha28 right pair untouched аЇ,а
+PASS: alpha28 disabled pair аЇ,а
+PASS: alpha28 alternate native unchanged аЇ,а
+PASS: alpha28 left pair аЇ.а
+PASS: alpha28 right pair untouched аЇ.а
+PASS: alpha28 disabled pair аЇ.а
+PASS: alpha28 alternate native unchanged аЇ.а
+PASS: alpha28 ordinary comma untouched
+PASS: alpha28 literal space not a pair
+PASS: alpha28 colon unchanged until verified
+PASS: alpha28 exclamation native
+PASS: alpha28 alternate space offset unchanged
+PASS: alpha28 spaces disabled
+PASS: alpha28 one edge zoom 3
+PASS: alpha28 one edge zoom 2
+PASS: alpha28 reject double reduction
+PASS: alpha28 reject missing hook
+PASS: alpha28 invalid zoom
+All alpha.28 typography regression tests passed.
+PASS: alpha29 Ukrainian shadow suppression
+PASS: alpha29 case insensitive locale
+PASS: alpha29 master disabled
+PASS: alpha29 shadows restored
+PASS: alpha29 English untouched
+PASS: alpha29 Russian untouched
+PASS: alpha29 uninitialized locale untouched
+PASS: alpha29 empty locale untouched
+All alpha.29 source policy tests passed.

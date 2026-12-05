@@ -1,0 +1,10 @@
+PASS: new install does not force Ukrainian
+PASS: no saved choice
+PASS: startup not ready
+PASS: saved Ukrainian and built-in language
+PASS: native restoration already successful
+PASS: another custom language is respected
+PASS: startup fallback does not erase preference
+PASS: explicit built-in selection clears preference
+PASS: custom selection does not clear preference
+9/9 persistence policy checks passed.
